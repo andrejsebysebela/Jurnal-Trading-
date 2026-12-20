@@ -35,7 +35,7 @@ export async function GET() {
     fxRates: await all("fx_rates", "base,quote,rate_date,source,rate:rate::text"),
   };
   return new NextResponse(JSON.stringify(body, null, 2), {
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Content-Disposition": `attachment; filename="edgelog-export-${body.exportedAt.slice(0, 10)}.json"` },
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Content-Disposition": `attachment; filename="velqor-export-${body.exportedAt.slice(0, 10)}.json"` },
   });
   } catch (e) {
     console.error("[export]", e);

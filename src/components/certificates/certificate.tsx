@@ -1,10 +1,11 @@
 import "@fontsource/playfair-display/600.css";
 import "@fontsource/playfair-display/700.css";
 import "@fontsource/mrs-saint-delafield/400.css";
+import { BRAND, V_LEFT, V_RIGHT } from "@/lib/brand";
 import { cn } from "@/lib/utils/cn";
 
 /** Issuer brand and the founder's initials used as the signature. */
-export const CERT_BRAND = "Velqor";
+export const CERT_BRAND = BRAND;
 export const FOUNDER = { initials: "AJ" };
 
 export interface CertificateProps {
@@ -50,10 +51,6 @@ const hexagon = (cx: number, cy: number, r: number) =>
     return `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`;
   }).join(" ");
 const RING = rosette(120, 120, 36, 18, 96, 9);
-
-/** Velqor V-mark: a V whose right arm climbs higher than the left — a bounce off the low. Drawn in a 100 × 100 box. */
-const V_LEFT = "M4 14 H26 L56 92 H40 Z";
-const V_RIGHT = "M40 92 L76 4 H98 L56 92 Z";
 
 /** The Velqor seal: V-mark and wordmark in a double hexagon, wrapped in an orange guilloché ring. */
 function Seal({ top, bottom }: { top: string; bottom: string }) {

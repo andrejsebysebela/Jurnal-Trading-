@@ -11,7 +11,7 @@ export type TradeStatus = "open" | "closed";
 
 /**
  * Instrument contract specification. Every field is user/broker supplied —
- * EDGELOG never invents tick values or lot sizes. Missing fields lead to an
+ * Velqor never invents tick values or lot sizes. Missing fields lead to an
  * explicit "unavailable" result, never a guess.
  */
 export interface InstrumentSpec {

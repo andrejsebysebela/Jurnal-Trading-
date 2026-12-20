@@ -137,12 +137,12 @@ const sk: Dictionary = {
     unknownTimezone: "Neznáme časové pásmo",
   },
   landing: {
-    metaTitle: "EDGELOG — obchodný denník pre tradera, ktorý meria svoju výhodu",
+    metaTitle: "Velqor — obchodný denník pre tradera, ktorý meria svoju výhodu",
     metaDescription: "Zapíšte každý obchod za pár sekúnd a uvidíte svoju skutočnú výhodu: krivku kapitálu, R-násobky a štatistiky podľa páru, dňa a prop firm účtu.",
     signIn: "Prihlásiť sa", start: "Vytvoriť účet", scroll: "Posúvajte a objavujte", sample: "Ukážkové dáta",
     hero: {
       eyebrow: "Obchodný denník · štatistiky · prop firmy", title1: "Tvoja výhoda.", title2: "Presne zmeraná.",
-      body: "Zapíš každý obchod za pár sekúnd. EDGELOG z tvojich výsledkov vytvorí krivku kapitálu, R-násobky a úprimné štatistiky podľa páru, dňa aj účtu.",
+      body: "Zapíš každý obchod za pár sekúnd. Velqor z tvojich výsledkov vytvorí krivku kapitálu, R-násobky a úprimné štatistiky podľa páru, dňa aj účtu.",
     },
     journal: {
       kicker: "01 · Denník", title: "Každý obchod za desať sekúnd",
@@ -159,7 +159,7 @@ const sk: Dictionary = {
       body: "Challenge, verifikácia aj funded — alebo tvoj osobný live a demo účet. Každý s vlastnými štatistikami, profitovým cieľom a limitmi drawdownu.",
     },
     final: { title: "Začni budovať svoju výhodu ešte dnes.", body: "Účet vytvoríš za minútu. Tvoje dáta zostávajú súkromné, chránené zabezpečením na úrovni riadkov databázy." },
-    footer: "© {year} EDGELOG · Obchodný denník",
+    footer: "© {year} Velqor · Obchodný denník",
   },
   certificates: {
     title: "Certifikáty", subtitle: "Za každý mesiac so zápisom obchodov aspoň v {days} obchodných dňoch dostaneš certifikát a za každý payout ďalší.",

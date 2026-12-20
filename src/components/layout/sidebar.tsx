@@ -28,7 +28,7 @@ export function Sidebar({ mobileOpen, onMobileClose }: { mobileOpen: boolean; on
     return (
       <div className="flex h-full flex-col">
         <div className={cn("flex h-16 items-center border-b border-line/60", c ? "justify-center px-2" : "justify-between px-5")}>
-          <Link href="/dashboard" aria-label="EDGELOG home"><Logo collapsed={c} /></Link>
+          <Link href="/dashboard" aria-label="Velqor home"><Logo collapsed={c} /></Link>
           {isMobile && <button onClick={onMobileClose} className="rounded-md p-1 text-muted hover:text-fg" aria-label={t.nav.closeMenu}><X className="size-5" /></button>}
         </div>
         <nav className="flex-1 overflow-y-auto px-3 py-4">

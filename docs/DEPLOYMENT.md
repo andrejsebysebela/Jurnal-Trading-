@@ -1,4 +1,4 @@
-# Deploying EDGELOG (GitHub → Vercel + Supabase Cloud + custom domain)
+# Deploying Velqor (GitHub → Vercel + Supabase Cloud + custom domain)
 
 This guide uses **`edgelog.sk` purely as an example domain** — replace it with the domain you actually own.
 Recommended layout: the app at **`https://app.edgelog.sk`** (or the apex `https://edgelog.sk`).

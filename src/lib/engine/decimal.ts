@@ -1,5 +1,5 @@
 /**
- * Decimal configuration for all EDGELOG financial math.
+ * Decimal configuration for all Velqor financial math.
  * RULE: never use JS number arithmetic for money, prices or quantities.
  * Values cross module boundaries as strings (DecimalString) and are only
  * converted to `number` at the very edge for charts.

@@ -1,4 +1,4 @@
-# EDGELOG — Product specification
+# Velqor — Product specification
 
 > **Current scope (2026-11-08):** simplified journal + Slovak/English — see the *Product scope* section in `CLAUDE.md`
 > and `docs/IMPLEMENTATION_STATUS.md`. The module list below describes the original v1 and is partly superseded.

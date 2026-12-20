@@ -32,7 +32,7 @@ function Reveal({ children, className, delay = 0 }: { children: React.ReactNode;
 }
 
 function Glass({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn("rounded-2xl border border-white/[0.07] bg-[#0E1117]/55 p-6 shadow-2xl shadow-black/40 backdrop-blur-md sm:p-8", className)}>{children}</div>;
+  return <div className={cn("rounded-2xl border border-white/[0.07] bg-[#0F0D0B]/55 p-6 shadow-2xl shadow-black/40 backdrop-blur-md sm:p-8", className)}>{children}</div>;
 }
 
 function Section({ children, align = "left", id }: { children: React.ReactNode; align?: "left" | "right" | "center"; id?: string }) {
@@ -60,11 +60,11 @@ export function Landing() {
 
   return (
     <div className="relative bg-bg text-fg">
-      {/* Colour theme: slow-moving brand glows (gold, emerald, midnight) over the deep charcoal background */}
-      <div className="fixed inset-0 z-0 overflow-hidden bg-[#07090C]" aria-hidden>
-        <div className="landing-glow landing-glow-gold" />
-        <div className="landing-glow landing-glow-emerald" />
-        <div className="landing-glow landing-glow-midnight" />
+      {/* Colour theme: slow-moving brand glows (orange, amber, copper) over the warm black background */}
+      <div className="fixed inset-0 z-0 overflow-hidden bg-[#080706]" aria-hidden>
+        <div className="landing-glow landing-glow-orange" />
+        <div className="landing-glow landing-glow-amber-deep" />
+        <div className="landing-glow landing-glow-copper" />
         <div className="landing-glow landing-glow-amber" />
         {/* fine grain keeps the gradients from banding */}
         <div className="landing-grain absolute inset-0 opacity-[0.06] mix-blend-overlay" />
@@ -73,7 +73,7 @@ export function Landing() {
       </div>
 
       <header className="fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between gap-3 bg-gradient-to-b from-bg/90 to-transparent px-5 sm:px-10">
-        <Link href="/" aria-label="EDGELOG"><Logo /></Link>
+        <Link href="/" aria-label="Velqor"><Logo /></Link>
         <nav className="flex items-center gap-2">
           <div className="hidden sm:block"><LanguageSwitcher compact /></div>
           <Button asChild variant="ghost" size="sm"><Link href="/login">{L.signIn}</Link></Button>
@@ -87,7 +87,7 @@ export function Landing() {
           <Reveal delay={120}>
             <h1 className="text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">
               {L.hero.title1}<br />
-              <span className="bg-gradient-to-r from-[#F1D49A] via-gold to-[#8a6a32] bg-clip-text text-transparent">{L.hero.title2}</span>
+              <span className="bg-gradient-to-r from-[#FFD27A] via-gold to-[#E4570F] bg-clip-text text-transparent">{L.hero.title2}</span>
             </h1>
           </Reveal>
           <Reveal delay={240}><p className="mt-6 max-w-lg text-base leading-relaxed text-fg-2 sm:text-lg">{L.hero.body}</p></Reveal>

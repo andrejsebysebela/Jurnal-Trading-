@@ -1,7 +1,7 @@
 # Security review — 2026-11-07
 
 Scope: application code, database schema/RLS, storage, auth flows, configuration. This is an engineering self-review with automated
-verification — **not** an independent penetration test. Do not describe EDGELOG as "certified secure".
+verification — **not** an independent penetration test. Do not describe Velqor as "certified secure".
 
 ## Verified (with evidence)
 

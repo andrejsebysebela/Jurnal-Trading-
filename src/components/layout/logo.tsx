@@ -1,18 +1,14 @@
+import { BRAND, V_LEFT, V_RIGHT } from "@/lib/brand";
 import { cn } from "@/lib/utils/cn";
 
 export function Logo({ collapsed, className }: { collapsed?: boolean; className?: string }) {
   return (
     <div className={cn("flex items-center gap-2.5", className)}>
-      <svg viewBox="0 0 32 32" className="size-7 shrink-0" aria-hidden>
-        <rect width="32" height="32" rx="8" fill="#141922" stroke="#2c3442" />
-        <path d="M8 21.5 13 16l4 3.5 7-9" fill="none" stroke="#C6A15B" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="24" cy="10.5" r="1.9" fill="#D8B56D" />
+      <svg viewBox="0 0 100 100" className="size-7 shrink-0" aria-hidden>
+        <path d={V_LEFT} fill="#F2B24A" />
+        <path d={V_RIGHT} fill="#FF7A1A" stroke="var(--color-bg)" strokeWidth="4" paintOrder="stroke" />
       </svg>
-      {!collapsed && (
-        <span className="text-[15px] font-semibold tracking-[0.22em] text-fg">
-          EDGE<span className="text-gold">LOG</span>
-        </span>
-      )}
+      {!collapsed && <span className="text-[15px] font-extrabold tracking-[0.3em] text-fg">{BRAND.toUpperCase()}</span>}
     </div>
   );
 }

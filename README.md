@@ -1,4 +1,4 @@
-# EDGELOG
+# Velqor
 
 Professional trading journal & performance analytics. Track trades from executions, get decimal-exact P&L, R-multiples,
 drawdown and strategy/instrument/time analytics, journal every day, and monitor prop-firm limits.

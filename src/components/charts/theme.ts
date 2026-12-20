@@ -3,11 +3,11 @@
 export const C = {
   profit: "#39B980",
   loss: "#E45D67",
-  gold: "#C6A15B",
-  neutral: "#657080",
-  grid: "#1F2530",
-  axis: "#657080",
-  surface: "#141922",
+  gold: "#FF8A2A",
+  neutral: "#7A6F63",
+  grid: "#231E19",
+  axis: "#7A6F63",
+  surface: "#16130F",
 };
 
 export const axisProps = {

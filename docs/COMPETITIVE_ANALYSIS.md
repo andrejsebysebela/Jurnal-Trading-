@@ -5,12 +5,12 @@
 makes **no claims about specific competitors' features**. Redo this research by reading:
 https://www.tradezella.com/ · https://help.tradezella.com/ · https://www.tradesviz.com/ · https://tradersync.com/ · https://edgewonk.com/
 
-## General product concepts adopted (from the EDGELOG specification itself)
+## General product concepts adopted (from the Velqor specification itself)
 - Journal + analytics in one place: calendar P&L, trade detail with notes/screenshots, strategy/playbook tracking, psychology fields.
 - CSV import with column mapping; per-account tracking including prop-firm rules.
 
-## Pain points EDGELOG designs against (product hypotheses, to validate with users)
-1. **Silent P&L errors** from wrong contract specs or FX assumptions → EDGELOG shows "unavailable" and asks for specs/rates.
+## Pain points Velqor designs against (product hypotheses, to validate with users)
+1. **Silent P&L errors** from wrong contract specs or FX assumptions → Velqor shows "unavailable" and asks for specs/rates.
 2. **Mixed-currency totals** across accounts → single-currency aggregation with explicit exclusions.
 3. **Duplicate imports** → deterministic fingerprints, merge of re-exported partial positions, one-click undo.
 4. **Float rounding drift** → decimal arithmetic end-to-end, numerics transported as strings.

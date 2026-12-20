@@ -77,8 +77,8 @@ export function TradesTable({ rows, accounts, timeZone, initialQuery }: { rows: 
   const c = t.trades.columns;
   const columns = useMemo<ColumnDef<TradeListRow>[]>(() => [
     { id: "select", size: 36, enableSorting: false,
-      header: ({ table }) => <input type="checkbox" aria-label={t.trades.selectAll} className="accent-[#C6A15B]" checked={table.getIsAllPageRowsSelected()} onChange={table.getToggleAllPageRowsSelectedHandler()} />,
-      cell: ({ row }) => <input type="checkbox" aria-label={t.trades.selectTrade} className="accent-[#C6A15B]" checked={row.getIsSelected()} onChange={row.getToggleSelectedHandler()} onClick={(e) => e.stopPropagation()} /> },
+      header: ({ table }) => <input type="checkbox" aria-label={t.trades.selectAll} className="accent-[#FF8A2A]" checked={table.getIsAllPageRowsSelected()} onChange={table.getToggleAllPageRowsSelectedHandler()} />,
+      cell: ({ row }) => <input type="checkbox" aria-label={t.trades.selectTrade} className="accent-[#FF8A2A]" checked={row.getIsSelected()} onChange={row.getToggleSelectedHandler()} onClick={(e) => e.stopPropagation()} /> },
     { id: "date", header: c.date, accessorFn: (r) => r.activity_at, cell: ({ row }) => <span className="text-fg">{f.date(row.original.activity_at, timeZone, "d MMM yy, HH:mm")}</span> },
     { id: "pair", header: c.pair, accessorKey: "symbol", cell: ({ row }) => <span className="font-medium text-fg">{row.original.symbol}</span> },
     { id: "direction", header: c.direction, accessorKey: "direction", cell: ({ getValue }) => <span className={getValue() === "long" ? "text-profit" : "text-loss"}>{getValue() === "long" ? t.common.long : t.common.short}</span> },
@@ -119,7 +119,7 @@ export function TradesTable({ rows, accounts, timeZone, initialQuery }: { rows: 
     const blob = new Blob(["﻿" + [header.join(","), ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `edgelog-trades-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `velqor-trades-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(a.href);
   };

@@ -53,9 +53,9 @@ export function EquityCurve({ data, currency, showBalance }: { data: EquityDatum
             <CartesianGrid vertical={false} />
             <XAxis dataKey="date" {...axisProps} tickFormatter={(d) => day(d, "d MMM")} minTickGap={40} />
             <YAxis {...axisProps} width={70} tickFormatter={axis} domain={key === "cumulative" ? [(min: number) => Math.min(0, min), (max: number) => Math.max(0, max)] : ["auto", "auto"]} />
-            {key === "cumulative" && <ReferenceLine y={0} stroke="#3a4250" />}
+            {key === "cumulative" && <ReferenceLine y={0} stroke="#40362d" />}
             <Tooltip
-              cursor={{ stroke: "#3a4250", strokeWidth: 1 }}
+              cursor={{ stroke: "#40362d", strokeWidth: 1 }}
               content={({ active, payload }) => {
                 if (!active || !payload?.length) return null;
                 const d = payload[0].payload as EquityDatum;
@@ -85,7 +85,7 @@ export function DailyPnlBars({ data, currency, height = 240 }: { data: { date: s
           <CartesianGrid vertical={false} />
           <XAxis dataKey="date" {...axisProps} tickFormatter={(d) => day(d, "d MMM")} minTickGap={30} />
           <YAxis {...axisProps} width={70} tickFormatter={axis} />
-          <ReferenceLine y={0} stroke="#3a4250" />
+          <ReferenceLine y={0} stroke="#40362d" />
           <Tooltip
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null;
@@ -111,7 +111,7 @@ export function MonthlyBars({ data, currency }: { data: { month: string; pnl: nu
           <CartesianGrid vertical={false} />
           <XAxis dataKey="month" {...axisProps} tickFormatter={(m) => day(`${m}-01`, "LLL")} interval={0} />
           <YAxis {...axisProps} width={70} tickFormatter={axis} />
-          <ReferenceLine y={0} stroke="#3a4250" />
+          <ReferenceLine y={0} stroke="#40362d" />
           <Tooltip
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null;
@@ -138,8 +138,8 @@ export function GroupBars({ data, currency, height }: { data: { label: string; p
         <BarChart data={data} layout="vertical" margin={{ top: 0, right: 12, left: 0, bottom: 0 }} barCategoryGap={8}>
           <CartesianGrid horizontal={false} />
           <XAxis type="number" {...axisProps} tickFormatter={axis} />
-          <YAxis type="category" dataKey="label" {...axisProps} width={100} tick={{ fill: "#929BA9", fontSize: 12 }} />
-          <ReferenceLine x={0} stroke="#3a4250" />
+          <YAxis type="category" dataKey="label" {...axisProps} width={100} tick={{ fill: "#A89C8E", fontSize: 12 }} />
+          <ReferenceLine x={0} stroke="#40362d" />
           <Tooltip
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null;
@@ -169,8 +169,8 @@ export function WinLossDonut({ wins, losses, breakevens }: { wins: number; losse
       <div className="relative size-[150px] shrink-0">
         <ResponsiveContainer>
           <PieChart>
-            <Pie data={total ? data : [{ name: "-", value: 1, color: "#262D38" }]} dataKey="value" innerRadius={52} outerRadius={70} paddingAngle={total ? 2 : 0} stroke={C.surface} strokeWidth={2} isAnimationActive={false}>
-              {(total ? data : [{ color: "#262D38" }]).map((d, i) => <Cell key={i} fill={d.color} />)}
+            <Pie data={total ? data : [{ name: "-", value: 1, color: "#2D2620" }]} dataKey="value" innerRadius={52} outerRadius={70} paddingAngle={total ? 2 : 0} stroke={C.surface} strokeWidth={2} isAnimationActive={false}>
+              {(total ? data : [{ color: "#2D2620" }]).map((d, i) => <Cell key={i} fill={d.color} />)}
             </Pie>
             {total > 0 && <Tooltip content={({ active, payload }) => active && payload?.length ? <ChartTooltip title={String(payload[0].name)} rows={[{ label: t.stats.trades, value: `${payload[0].value} (${f.pct((Number(payload[0].value) / total) * 100)})` }]} /> : null} />}
           </PieChart>

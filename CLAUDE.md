@@ -1,6 +1,6 @@
-# EDGELOG — permanent project rules
+# Velqor — permanent project rules
 
-EDGELOG is a trading journal & performance statistics SaaS (Next.js App Router + Supabase), bilingual (Slovak + English).
+Velqor is a trading journal & performance statistics SaaS (Next.js App Router + Supabase), bilingual (Slovak + English).
 Read `docs/ARCHITECTURE.md` and `docs/CALCULATIONS.md` before changing anything financial.
 
 ## Product scope (decided by the owner, 2026-11-08)
@@ -9,6 +9,7 @@ open/close time, account, screenshots / TradingView link, emotion + psychology n
 Accounts are prop firm (challenge / verification / funded) or personal (live / demo), each with its own statistics.
 Certificates (`/certificates`, issuer brand "Velqor"): monthly (finished month with ≥ `CERT_MIN_TRADING_DAYS` (4) trading days,
 computed from trades by `certificateMonths`) and payout (one per row in `payouts`); one A4-landscape page via `window.print()`.
+Brand (decided 2026-12-20): **Velqor** — name, V-mark and paths in `src/lib/brand.ts`; black & ember palette (orange accent token `gold`) matching the certificates. Internal cookie/localStorage keys keep the old `edgelog` prefix on purpose (renaming would reset users' settings).
 The public landing page lives in `src/components/landing/` (animated CSS colour theme only — the owner rejected all 3D/chart designs: equity ribbon, bull/bear, candlesticks; illustrative figures only).
 Do not reintroduce the removed detailed modules (executions UI, instruments, strategies, journal, playbook, import) unless asked.
 

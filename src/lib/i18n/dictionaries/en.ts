@@ -33,7 +33,7 @@ const en = {
     welcomeBack: "Welcome back", signInSubtitle: "Sign in to your trading journal.", createTitle: "Create your account",
     createSubtitle: "Start journaling your trades in minutes.", name: "Name", namePlaceholder: "Alex Trader", email: "Email",
     password: "Password", passwordHint: "At least 8 characters.", signIn: "Sign in", createAccount: "Create account", wait: "Please wait…",
-    newHere: "New to EDGELOG?", createLink: "Create an account", haveAccount: "Already have an account?", signInLink: "Sign in",
+    newHere: "New to Velqor?", createLink: "Create an account", haveAccount: "Already have an account?", signInLink: "Sign in",
     forgot: "Forgot password?", checkEmail: "Almost there — we sent a confirmation link to your email. Open it to activate your account.",
     backToSignIn: "Back to sign in", resetTitle: "Reset your password", resetSubtitle: "Enter your email and we'll send you a secure reset link.",
     sendReset: "Send reset link", sending: "Sending…", resetSent: "If an account exists for that email, a reset link is on its way. The link expires after one hour.",
@@ -137,12 +137,12 @@ const en = {
     unknownTimezone: "Unknown timezone",
   },
   landing: {
-    metaTitle: "EDGELOG — trading journal for traders who measure their edge",
+    metaTitle: "Velqor — trading journal for traders who measure their edge",
     metaDescription: "Log every trade in seconds and see your real edge: equity curve, R-multiples and statistics per pair, day and prop firm account.",
     signIn: "Sign in", start: "Create account", scroll: "Scroll to explore", sample: "Illustrative data",
     hero: {
       eyebrow: "Trading journal · statistics · prop firms", title1: "Your edge.", title2: "Measured precisely.",
-      body: "Log every trade in seconds. EDGELOG turns your results into an equity curve, R-multiples and honest statistics per pair, day and account.",
+      body: "Log every trade in seconds. Velqor turns your results into an equity curve, R-multiples and honest statistics per pair, day and account.",
     },
     journal: {
       kicker: "01 · Journal", title: "Every trade in ten seconds",
@@ -159,7 +159,7 @@ const en = {
       body: "Challenge, verification and funded — or your personal live and demo account. Each one with its own statistics, profit target and drawdown limits.",
     },
     final: { title: "Start building your edge today.", body: "Create your account in a minute. Your data stays private, protected by row-level security.", },
-    footer: "© {year} EDGELOG · Trading journal",
+    footer: "© {year} Velqor · Trading journal",
   },
   certificates: {
     title: "Certificates", subtitle: "Every month you journal on at least {days} trading days earns a certificate, and every payout gets its own.",

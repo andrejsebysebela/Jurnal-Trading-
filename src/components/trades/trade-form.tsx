@@ -99,7 +99,7 @@ export function TradeForm({ initial, accounts, symbols, timeZone, userId, screen
               <datalist id="pair-list">{symbols.map((s) => <option key={s} value={s} />)}</datalist>
             </Field>
             <Field label={`${t.trade.direction} *`} group>
-              <div className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-[#0f131a] p-1">
+              <div className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-[#110f0c] p-1">
                 {(["long", "short"] as const).map((d) => (
                   <button key={d} type="button" aria-pressed={v.direction === d} onClick={() => set("direction", d)}
                     className={cn("h-7 rounded-md text-sm font-medium transition-colors", v.direction === d ? (d === "long" ? "bg-profit/15 text-profit" : "bg-loss/15 text-loss") : "text-muted hover:text-fg")}>

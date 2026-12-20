@@ -58,7 +58,7 @@ export function AccountDialog({ account, trigger }: { account?: Account; trigger
         <form onSubmit={submit} className="grid grid-cols-2 gap-4" noValidate>
           <Field label={t.accounts.name} error={errors.name} className="col-span-2"><Input name="name" value={v.name} onChange={(e) => set("name", e.target.value)} placeholder={t.accounts.namePlaceholder} aria-invalid={!!errors.name} /></Field>
           <Field label={t.accounts.type} group className="col-span-2">
-            <div className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-[#0f131a] p-1">
+            <div className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-[#110f0c] p-1">
               {(["prop", "personal"] as const).map((k) => (
                 <button key={k} type="button" aria-pressed={v.kind === k} onClick={() => setKind(k)} className={cn("h-8 rounded-md text-sm font-medium transition-colors", v.kind === k ? "bg-elevated text-gold" : "text-muted hover:text-fg")}>{t.account[k]}</button>
               ))}
@@ -83,7 +83,7 @@ export function AccountDialog({ account, trigger }: { account?: Account; trigger
               <Field label={t.accounts.drawdownType}><Select value={v.drawdownType} onChange={(e) => set("drawdownType", e.target.value as "static" | "trailing")}><option value="static">{t.accounts.drawdownStatic}</option><option value="trailing">{t.accounts.drawdownTrailing}</option></Select></Field>
             </>
           )}
-          <label className="col-span-2 flex items-center gap-2 text-sm text-fg-2"><input type="checkbox" checked={v.isActive} onChange={(e) => set("isActive", e.target.checked)} className="accent-[#C6A15B]" />{t.accounts.active}</label>
+          <label className="col-span-2 flex items-center gap-2 text-sm text-fg-2"><input type="checkbox" checked={v.isActive} onChange={(e) => set("isActive", e.target.checked)} className="accent-[#FF8A2A]" />{t.accounts.active}</label>
           <div className="col-span-2 flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setOpen(false)}>{t.common.cancel}</Button>
             <Button type="submit" variant="primary" disabled={pending}>{pending ? t.common.saving : t.common.save}</Button>
