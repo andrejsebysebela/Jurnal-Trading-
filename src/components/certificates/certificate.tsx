@@ -4,9 +4,9 @@ import "@fontsource/playfair-display/600-italic.css";
 import "@fontsource/mrs-saint-delafield/400.css";
 import { cn } from "@/lib/utils/cn";
 
-/** Issuer brand and the founder's mark: "AJ" is both the emblem and the signature. */
+/** Issuer brand and the founder's initials used as the signature. */
 export const CERT_BRAND = "Velqor";
-export const FOUNDER = { initials: "AJ", monogram: ["A", "J"] as const };
+export const FOUNDER = { initials: "AJ" };
 
 export interface CertificateProps {
   heading: string;
@@ -52,34 +52,39 @@ const hexagon = (cx: number, cy: number, r: number) =>
   }).join(" ");
 const RING = rosette(120, 120, 36, 18, 96, 9);
 
-/** The AJ monogram: interlocked serif A and J in a double hexagon, wrapped in an orange guilloché ring. */
-function Monogram({ top, bottom }: { top: string; bottom: string }) {
-  const [a, j] = FOUNDER.monogram;
+/** Velqor V-mark: a V whose right arm climbs higher than the left — a bounce off the low. Drawn in a 100 × 100 box. */
+const V_LEFT = "M4 14 H26 L56 92 H40 Z";
+const V_RIGHT = "M40 92 L76 4 H98 L56 92 Z";
+
+/** The Velqor seal: V-mark and wordmark in a double hexagon, wrapped in an orange guilloché ring. */
+function Seal({ top, bottom }: { top: string; bottom: string }) {
   return (
     <svg viewBox="0 0 240 270" className="h-full w-full" aria-hidden>
       <defs>
-        <linearGradient id="aj-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#FFD27A" /><stop offset="50%" stopColor="#FF7A1A" /><stop offset="100%" stopColor="#C2410C" /></linearGradient>
-        <linearGradient id="aj-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#FFE7B0" /><stop offset="55%" stopColor="#F2B24A" /><stop offset="100%" stopColor="#B86B12" /></linearGradient>
-        <radialGradient id="aj-core" cx="50%" cy="40%" r="60%"><stop offset="0%" stopColor="#2A1608" /><stop offset="100%" stopColor="#0B0806" /></radialGradient>
-        <path id="aj-arc" d="M120 120 m-82 0 a82 82 0 1 1 164 0 a82 82 0 1 1 -164 0" />
+        <linearGradient id="vq-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#FFD27A" /><stop offset="50%" stopColor="#FF7A1A" /><stop offset="100%" stopColor="#C2410C" /></linearGradient>
+        <linearGradient id="vq-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#FFE7B0" /><stop offset="55%" stopColor="#F2B24A" /><stop offset="100%" stopColor="#B86B12" /></linearGradient>
+        <radialGradient id="vq-core" cx="50%" cy="40%" r="60%"><stop offset="0%" stopColor="#2A1608" /><stop offset="100%" stopColor="#0B0806" /></radialGradient>
+        <path id="vq-arc" d="M120 120 m-82 0 a82 82 0 1 1 164 0 a82 82 0 1 1 -164 0" />
       </defs>
-      <g fill="none" stroke="url(#aj-fire)" strokeWidth="0.35" opacity="0.85">{RING.map((d, i) => <path key={i} d={d} />)}</g>
-      <polygon points={hexagon(120, 120, 74)} fill="url(#aj-core)" stroke="url(#aj-fire)" strokeWidth="2.2" />
+      <g fill="none" stroke="url(#vq-fire)" strokeWidth="0.35" opacity="0.85">{RING.map((d, i) => <path key={i} d={d} />)}</g>
+      <polygon points={hexagon(120, 120, 74)} fill="url(#vq-core)" stroke="url(#vq-fire)" strokeWidth="2.2" />
       <polygon points={hexagon(120, 120, 66)} fill="none" stroke="#F2B24A" strokeWidth="0.6" opacity="0.7" />
       <text fill="#FF9A3C" fontSize="7.4" letterSpacing="3.4" fontWeight="700">
-        <textPath href="#aj-arc" startOffset="1%">{`${CERT_BRAND.toUpperCase()} · NQ · DISCIPLINE · ${CERT_BRAND.toUpperCase()} · NQ · DISCIPLINE ·`}</textPath>
+        <textPath href="#vq-arc" startOffset="1%">{`${CERT_BRAND.toUpperCase()} · TRADING DISCIPLINE · ${CERT_BRAND.toUpperCase()} · TRADING DISCIPLINE ·`}</textPath>
       </text>
-      {/* A, then a J whose stem cuts through the A's right leg and hooks beneath it */}
-      <text x="104" y="152" textAnchor="middle" fill="url(#aj-gold)" fontFamily={SERIF} fontWeight="600" fontSize="96">{a}</text>
-      <text x="140" y="150" textAnchor="middle" fill="url(#aj-fire)" fontFamily={SERIF} fontWeight="700" fontSize="96" stroke="#0B0806" strokeWidth="2.5" paintOrder="stroke">{j}</text>
+      <g transform="translate(86 74) scale(0.68)">
+        <path d={V_LEFT} fill="url(#vq-gold)" />
+        <path d={V_RIGHT} fill="url(#vq-fire)" stroke="#0B0806" strokeWidth="3" paintOrder="stroke" />
+      </g>
+      <text x="120" y="160" textAnchor="middle" fill="#F3EDE4" fontSize="10" fontWeight="800" letterSpacing="4.5">{CERT_BRAND.toUpperCase()}</text>
       {/* ribbon with the period */}
-      <path d="M22 222 h196 l-12 14 12 14 h-196 l12 -14 z" fill="url(#aj-fire)" />
+      <path d="M22 222 h196 l-12 14 12 14 h-196 l12 -14 z" fill="url(#vq-fire)" />
       <text x="120" y="240" textAnchor="middle" fill="#120A04" fontSize="11" fontWeight="800" letterSpacing="2">{`${top} ${bottom}`.toUpperCase()}</text>
     </svg>
   );
 }
 
-/** Autograph: the initials in a pen script with one fast underline stroke. */
+/** Autograph: the founder's initials in a pen script with one fast underline stroke. */
 function Signature({ initials }: { initials: string }) {
   return (
     <svg viewBox="0 0 220 80" className="-ml-[0.6cqi] h-[6cqi]" role="img" aria-label={initials}>
@@ -92,9 +97,9 @@ function Signature({ initials }: { initials: string }) {
 function Wordmark() {
   return (
     <div className="flex items-center gap-[0.9cqi]">
-      <svg viewBox="0 0 24 32" className="h-[3cqi]" aria-hidden>
-        <line x1="12" y1="1" x2="12" y2="31" stroke="#FF7A1A" strokeWidth="1.8" strokeLinecap="round" />
-        <rect x="6" y="8" width="12" height="15" rx="1.6" fill="#F2B24A" />
+      <svg viewBox="0 0 100 100" className="h-[2.8cqi]" aria-hidden>
+        <path d={V_LEFT} fill="#F2B24A" />
+        <path d={V_RIGHT} fill="#FF7A1A" stroke="#0A0908" strokeWidth="4" paintOrder="stroke" />
       </svg>
       <span className="text-[1.9cqi] font-extrabold tracking-[0.34em] text-white">{CERT_BRAND.toUpperCase()}</span>
     </div>
@@ -105,11 +110,11 @@ function Wordmark() {
 export function Certificate(p: CertificateProps) {
   return (
     <article className="certificate @container relative aspect-[297/210] w-full overflow-hidden bg-[#0A0908] text-[#F3EDE4] shadow-2xl shadow-black/60">
-      {/* background: ember glow, racing stripes, giant AJ watermark */}
+      {/* background: ember glow, racing stripes, giant V watermark */}
       <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(60% 75% at 92% 8%, rgba(255,122,26,0.34), transparent 60%), radial-gradient(45% 55% at 0% 100%, rgba(242,178,74,0.16), transparent 65%)" }} />
       <div aria-hidden className="absolute -right-[8cqi] bottom-[6cqi] h-[1.1cqi] w-[60cqi] -rotate-[24deg]" style={{ backgroundImage: FIRE }} />
       <div aria-hidden className="absolute -right-[8cqi] bottom-[3.4cqi] h-[0.45cqi] w-[56cqi] -rotate-[24deg] bg-[#F2B24A]/70" />
-      <p aria-hidden className="pointer-events-none absolute -left-[2cqi] top-[6cqi] select-none text-[46cqi] font-semibold leading-none text-white/[0.035]" style={{ fontFamily: SERIF }}>{FOUNDER.monogram.join("")}</p>
+      <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute -left-[4cqi] top-[10cqi] w-[52cqi] fill-white/[0.03]"><path d={V_LEFT} /><path d={V_RIGHT} /></svg>
       <div aria-hidden className="absolute inset-x-0 top-0 h-[0.7cqi]" style={{ backgroundImage: FIRE }} />
       <div aria-hidden className="pointer-events-none absolute inset-[1.8cqi] border border-[#FF7A1A]/35" />
 
@@ -138,7 +143,7 @@ export function Certificate(p: CertificateProps) {
               <p className="text-[1.2cqi] text-[#9C8F80]">{p.amountCaption}</p>
             </div>
           </div>
-          <div className="aspect-[240/270] w-full"><Monogram top={p.sealTop} bottom={p.sealBottom} /></div>
+          <div className="aspect-[240/270] w-full"><Seal top={p.sealTop} bottom={p.sealBottom} /></div>
         </div>
 
         <dl className="mt-[2.4cqi] grid border-t border-[#FF7A1A]/30 pt-[1.2cqi]" style={{ gridTemplateColumns: `repeat(${p.facts.length}, minmax(0, 1fr))` }}>
