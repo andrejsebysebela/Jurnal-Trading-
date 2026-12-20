@@ -59,3 +59,14 @@ Requested by the owner after first production use:
 - Accessibility: background is decorative (`aria-hidden`), copy is real HTML; `prefers-reduced-motion` stops the glow
   animation and the reveal transitions.
 - All figures on the page are illustrative and labelled as such; no user data is used.
+
+## Monthly certificates (2026-12-20, branch `certificates`)
+- `/certificates` lists, per account, the current month's progress (trading days logged out of 4) and every earned month.
+- Rule: a month is earned once it is over and the account has closed trades on ≥ 4 different days (profile timezone),
+  mirroring prop-firm "minimum trading days". Losing months earn one too: it rewards journaling discipline, not profit.
+- `/certificates/[accountId]/[month]` shows the certificate (trader name, account, net result, gain vs. balance at month start,
+  trades, trading days, win rate, profit factor, average R, max drawdown, best trade, number `EL-yyyyMM-xxxxxx`).
+  "Download PDF" prints exactly one A4-landscape page.
+- Topbar notice links to last month's certificate for every account that earned one.
+- Pure logic in `src/lib/analytics/certificates.ts` (hand-verified tests); no new table or migration.
+- Original design (guilloché rosette seal, navy + gold); no prop-firm branding is copied. The footer states it is not a funding or payout certificate.

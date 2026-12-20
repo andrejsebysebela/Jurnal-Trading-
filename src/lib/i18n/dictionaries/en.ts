@@ -12,7 +12,7 @@ const en = {
   },
   nav: {
     journal: "Journal", management: "Management", dashboard: "Dashboard", trades: "Trades", calendar: "Calendar",
-    statistics: "Statistics", accounts: "Accounts", settings: "Settings", collapse: "Collapse", expand: "Expand sidebar",
+    statistics: "Statistics", certificates: "Certificates", accounts: "Accounts", settings: "Settings", collapse: "Collapse", expand: "Expand sidebar",
     openMenu: "Open menu", closeMenu: "Close menu",
   },
   topbar: {
@@ -22,6 +22,7 @@ const en = {
   },
   ranges: { today: "Today", "7d": "Last 7 days", "30d": "Last 30 days", "90d": "Last 90 days", ytd: "Year to date", "12m": "Last 12 months", all: "All time", custom: "Custom" },
   notices: {
+    certificateTitle: "Your {month} certificate is ready", certificateBody: "{account} — open it and download the PDF.",
     createAccountTitle: "Create your first account", createAccountBody: "Every trade belongs to an account.",
     breachedTitle: "{name}: limit breached", breachedBody: "A prop firm loss limit has been reached.",
     dangerTitle: "{name}: close to the limit", dangerBody: "Drawdown {dd}% · daily loss {daily}% used.",
@@ -159,6 +160,18 @@ const en = {
     },
     final: { title: "Start building your edge today.", body: "Create your account in a minute. Your data stays private, protected by row-level security.", },
     footer: "© {year} EDGELOG · Trading journal",
+  },
+  certificates: {
+    title: "Certificates", subtitle: "Every month you journal on at least {days} trading days, the account earns a certificate.",
+    empty: "No certificates yet", emptyBody: "Log trades on {days} different days in a month and the certificate arrives on the 1st of the next month.",
+    inProgress: "{month} in progress", progress: "{done} of {days} trading days logged", ready: "Ready for {month}",
+    open: "Open certificate", earned: "Earned", notEarned: "{done} of {days} days — not earned",
+    heading: "Certificate of discipline", awardedTo: "Awarded to", reason: "for journaling every trade in {month}",
+    account: "Account", netResult: "Net result", gain: "Gain", trades: "Trades", tradingDays: "Trading days",
+    winRate: "Win rate", profitFactor: "Profit factor", avgR: "Average R", maxDrawdown: "Max drawdown", bestTrade: "Best trade",
+    issued: "Issued", number: "Certificate no.", signature: "EDGELOG Performance Desk",
+    note: "Illustrates journaling discipline and self-reported results. Not a funding or payout certificate.",
+    print: "Download PDF", back: "All certificates",
   },
   errors: {
     title: "Something went wrong", body: "Your data is safe. Try again, and if the problem persists contact support.", reference: "Reference {ref}",

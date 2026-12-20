@@ -12,7 +12,7 @@ const sk: Dictionary = {
   },
   nav: {
     journal: "Denník", management: "Správa", dashboard: "Prehľad", trades: "Obchody", calendar: "Kalendár",
-    statistics: "Štatistiky", accounts: "Účty", settings: "Nastavenia", collapse: "Zbaliť", expand: "Rozbaliť panel",
+    statistics: "Štatistiky", certificates: "Certifikáty", accounts: "Účty", settings: "Nastavenia", collapse: "Zbaliť", expand: "Rozbaliť panel",
     openMenu: "Otvoriť menu", closeMenu: "Zavrieť menu",
   },
   topbar: {
@@ -22,6 +22,7 @@ const sk: Dictionary = {
   },
   ranges: { today: "Dnes", "7d": "Posledných 7 dní", "30d": "Posledných 30 dní", "90d": "Posledných 90 dní", ytd: "Od začiatku roka", "12m": "Posledných 12 mesiacov", all: "Celé obdobie", custom: "Vlastné" },
   notices: {
+    certificateTitle: "Certifikát za {month} je pripravený", certificateBody: "{account} — otvor ho a stiahni si PDF.",
     createAccountTitle: "Vytvorte si prvý účet", createAccountBody: "Každý obchod patrí k nejakému účtu.",
     breachedTitle: "{name}: limit prekročený", breachedBody: "Bol dosiahnutý limit straty prop firmy.",
     dangerTitle: "{name}: blízko limitu", dangerBody: "Využitý drawdown {dd} % · denná strata {daily} %.",
@@ -159,6 +160,18 @@ const sk: Dictionary = {
     },
     final: { title: "Začni budovať svoju výhodu ešte dnes.", body: "Účet vytvoríš za minútu. Tvoje dáta zostávajú súkromné, chránené zabezpečením na úrovni riadkov databázy." },
     footer: "© {year} EDGELOG · Obchodný denník",
+  },
+  certificates: {
+    title: "Certifikáty", subtitle: "Za každý mesiac, v ktorom zapíšeš obchody aspoň v {days} obchodných dňoch, dostane účet certifikát.",
+    empty: "Zatiaľ žiadne certifikáty", emptyBody: "Zapíš obchody v {days} rôznych dňoch v mesiaci a certifikát dostaneš 1. deň nasledujúceho mesiaca.",
+    inProgress: "{month} prebieha", progress: "Zapísané {done} z {days} obchodných dní", ready: "Pripravený za {month}",
+    open: "Otvoriť certifikát", earned: "Získaný", notEarned: "{done} z {days} dní — nezískaný",
+    heading: "Certifikát disciplíny", awardedTo: "Udelený", reason: "za zapísanie každého obchodu v mesiaci {month}",
+    account: "Účet", netResult: "Čistý výsledok", gain: "Zhodnotenie", trades: "Obchody", tradingDays: "Obchodné dni",
+    winRate: "Úspešnosť", profitFactor: "Profit faktor", avgR: "Priemerné R", maxDrawdown: "Max. drawdown", bestTrade: "Najlepší obchod",
+    issued: "Vydaný", number: "Číslo certifikátu", signature: "EDGELOG Performance Desk",
+    note: "Potvrdzuje disciplínu v zapisovaní a výsledky zadané traderom. Nie je to certifikát o financovaní ani výplate.",
+    print: "Stiahnuť PDF", back: "Všetky certifikáty",
   },
   errors: {
     title: "Niečo sa pokazilo", body: "Vaše dáta sú v bezpečí. Skúste to znova a ak problém pretrváva, kontaktujte podporu.", reference: "Referencia {ref}",
