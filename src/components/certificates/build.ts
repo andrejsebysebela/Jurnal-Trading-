@@ -5,7 +5,7 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { fill } from "@/lib/i18n/config";
 import type { Formatter } from "@/lib/i18n/format";
 import { tone } from "@/lib/utils/format";
-import { SIGNATORIES, type CertificateProps } from "./certificate";
+import { FOUNDER, type CertificateProps } from "./certificate";
 
 type Ctx = { t: Dictionary; f: Formatter; account: Account; name: string };
 
@@ -21,7 +21,7 @@ function common({ t, account, name }: Ctx) {
   const C = t.certificates;
   return {
     heading: C.heading, presentedTo: C.presentedTo, name, numberLabel: C.number, issuedLabel: C.issued, disclaimer: C.disclaimer,
-    signatures: SIGNATORIES.map((s) => ({ name: s.name, role: C[s.roleKey] })),
+    signature: { name: FOUNDER.name, role: C.founder },
     programme: t.account.phase[accountPhaseKey(account)],
   };
 }

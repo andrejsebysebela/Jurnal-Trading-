@@ -4,12 +4,9 @@ import "@fontsource/cormorant-garamond/500-italic.css";
 import "@fontsource/mrs-saint-delafield/400.css";
 import { cn } from "@/lib/utils/cn";
 
-/** Issuer shown on certificates. Signatories are fictional placeholders until the owner supplies real ones. */
+/** Issuer brand and the founder who signs every certificate (monogram shown in the emblem). */
 export const CERT_BRAND = "Goldwick";
-export const SIGNATORIES = [
-  { name: "Adrian Vale", roleKey: "ceo" },
-  { name: "Elena Marsh", roleKey: "headPerformance" },
-] as const;
+export const FOUNDER = { name: "Andrej Šebela", monogram: ["A", "J"] as const };
 
 export interface CertificateProps {
   heading: string;
@@ -25,7 +22,7 @@ export interface CertificateProps {
   certNo: string;
   issuedLabel: string;
   issued: string;
-  signatures: { name: string; role: string }[];
+  signature: { name: string; role: string };
   disclaimer: string;
   sealTop: string;
   sealBottom: string;
@@ -33,7 +30,7 @@ export interface CertificateProps {
 
 const SERIF = '"Cormorant Garamond", "Iowan Old Style", Georgia, serif';
 const SCRIPT = '"Mrs Saint Delafield", "Snell Roundhand", cursive';
-const GOLD_TEXT = "linear-gradient(180deg, #F6E3B4 0%, #D9B46A 45%, #A87F37 100%)";
+const FIRE = "linear-gradient(100deg, #FFB347 0%, #FF7A1A 45%, #E4570F 70%, #F2C14E 100%)";
 
 // Drawing only — plain numbers are fine here (no money).
 function rosette(cx: number, cy: number, curves: number, lobes: number, base: number, amp: number) {
@@ -42,49 +39,42 @@ function rosette(cx: number, cy: number, curves: number, lobes: number, base: nu
     let d = "";
     for (let s = 0; s <= 540; s++) {
       const t = (s / 540) * Math.PI * 2;
-      const r = base + amp * Math.cos(lobes * t + ph) + amp * 0.45 * Math.sin(5 * t - ph * 2);
+      const r = base + amp * Math.cos(lobes * t + ph) + amp * 0.4 * Math.sin(7 * t - ph * 2);
       d += `${s ? "L" : "M"}${(cx + r * Math.cos(t)).toFixed(2)} ${(cy + r * Math.sin(t)).toFixed(2)}`;
     }
     return d + "Z";
   });
 }
-/** Banknote-style interlaced waves across the full width. */
-function waves(width: number, lines: number) {
-  return Array.from({ length: lines }, (_, i) => {
-    const ph = (i / lines) * Math.PI * 2;
-    let d = "";
-    for (let x = 0; x <= width; x += 4) {
-      const y = 14 + 9 * Math.sin(x / 38 + ph) + 3 * Math.sin(x / 11 - ph * 3);
-      d += `${x ? "L" : "M"}${x} ${y.toFixed(2)}`;
-    }
-    return d;
-  });
-}
-const SEAL = rosette(100, 100, 40, 16, 70, 12);
-const WAVES = waves(1188, 14);
+const hexagon = (cx: number, cy: number, r: number) =>
+  Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 3) * i - Math.PI / 2;
+    return `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
+const RING = rosette(120, 120, 36, 18, 96, 9);
 
-function Wave({ flip }: { flip?: boolean }) {
+/** The AJ monogram: interlocked serif A and J in a double hexagon, wrapped in an orange guilloché ring. */
+function Monogram({ top, bottom }: { top: string; bottom: string }) {
+  const [a, j] = FOUNDER.monogram;
   return (
-    <svg viewBox="0 0 1188 28" preserveAspectRatio="none" className={cn("absolute left-[2cqi] h-[2cqi] w-[calc(100%-4cqi)]", flip ? "bottom-[2.6cqi] rotate-180" : "top-[2.6cqi]")} aria-hidden>
-      <g fill="none" stroke="#C9A35B" strokeWidth="0.45" opacity="0.55">{WAVES.map((d, i) => <path key={i} d={d} />)}</g>
-    </svg>
-  );
-}
-
-function Seal({ top, bottom }: { top: string; bottom: string }) {
-  return (
-    <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 270" className="h-full w-full" aria-hidden>
       <defs>
-        <radialGradient id="gw-seal" cx="50%" cy="40%" r="60%"><stop offset="0%" stopColor="#1E2A4A" /><stop offset="100%" stopColor="#0A0F1E" /></radialGradient>
-        <path id="gw-ring" d="M100 100 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0" />
+        <linearGradient id="aj-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#FFD27A" /><stop offset="50%" stopColor="#FF7A1A" /><stop offset="100%" stopColor="#C2410C" /></linearGradient>
+        <linearGradient id="aj-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#FFE7B0" /><stop offset="55%" stopColor="#F2B24A" /><stop offset="100%" stopColor="#B86B12" /></linearGradient>
+        <radialGradient id="aj-core" cx="50%" cy="40%" r="60%"><stop offset="0%" stopColor="#2A1608" /><stop offset="100%" stopColor="#0B0806" /></radialGradient>
+        <path id="aj-arc" d="M120 120 m-82 0 a82 82 0 1 1 164 0 a82 82 0 1 1 -164 0" />
       </defs>
-      <g fill="none" stroke="#C9A35B" strokeWidth="0.32" opacity="0.9">{SEAL.map((d, i) => <path key={i} d={d} />)}</g>
-      <circle cx="100" cy="100" r="56" fill="url(#gw-seal)" stroke="#D9B46A" strokeWidth="1.4" />
-      <circle cx="100" cy="100" r="40" fill="none" stroke="#C9A35B" strokeWidth="0.5" />
-      <text fill="#C9A35B" fontSize="7.2" letterSpacing="3.2" fontWeight="600"><textPath href="#gw-ring" startOffset="2%">{`${CERT_BRAND.toUpperCase()} · CERTIFIED · ${CERT_BRAND.toUpperCase()} · CERTIFIED ·`}</textPath></text>
-      <g transform="translate(94 73)"><line x1="6" y1="0" x2="6" y2="24" stroke="#EBD3A0" strokeWidth="1.4" strokeLinecap="round" /><rect x="1.5" y="6" width="9" height="11" rx="1.2" fill="#EBD3A0" /></g>
-      <text x="100" y="112" textAnchor="middle" fill="#F3E6C6" fontFamily={SERIF} fontSize="12" fontWeight="600">{top}</text>
-      <text x="100" y="125" textAnchor="middle" fill="#C9A35B" fontFamily={SERIF} fontSize="10" letterSpacing="1.5">{bottom}</text>
+      <g fill="none" stroke="url(#aj-fire)" strokeWidth="0.35" opacity="0.85">{RING.map((d, i) => <path key={i} d={d} />)}</g>
+      <polygon points={hexagon(120, 120, 74)} fill="url(#aj-core)" stroke="url(#aj-fire)" strokeWidth="2.2" />
+      <polygon points={hexagon(120, 120, 66)} fill="none" stroke="#F2B24A" strokeWidth="0.6" opacity="0.7" />
+      <text fill="#FF9A3C" fontSize="7.4" letterSpacing="3.4" fontWeight="700">
+        <textPath href="#aj-arc" startOffset="1%">{`${FOUNDER.name.toUpperCase()} · ${CERT_BRAND.toUpperCase()} · ${FOUNDER.name.toUpperCase()} · ${CERT_BRAND.toUpperCase()} ·`}</textPath>
+      </text>
+      {/* A, then a J whose stem cuts through the A's right leg and hooks beneath it */}
+      <text x="104" y="152" textAnchor="middle" fill="url(#aj-gold)" fontFamily={SERIF} fontWeight="600" fontSize="96">{a}</text>
+      <text x="140" y="150" textAnchor="middle" fill="url(#aj-fire)" fontFamily={SERIF} fontWeight="600" fontStyle="italic" fontSize="96" stroke="#0B0806" strokeWidth="2.5" paintOrder="stroke">{j}</text>
+      {/* ribbon with the period */}
+      <path d="M22 222 h196 l-12 14 12 14 h-196 l12 -14 z" fill="url(#aj-fire)" />
+      <text x="120" y="240" textAnchor="middle" fill="#120A04" fontSize="11" fontWeight="800" letterSpacing="2">{`${top} ${bottom}`.toUpperCase()}</text>
     </svg>
   );
 }
@@ -92,12 +82,11 @@ function Seal({ top, bottom }: { top: string; bottom: string }) {
 function Wordmark() {
   return (
     <div className="flex items-center gap-[0.9cqi]">
-      {/* candle with a gold wick: the Goldwick mark */}
-      <svg viewBox="0 0 24 32" className="h-[3.2cqi]" aria-hidden>
-        <line x1="12" y1="1" x2="12" y2="31" stroke="#D9B46A" strokeWidth="1.6" strokeLinecap="round" />
-        <rect x="6" y="8" width="12" height="15" rx="1.6" fill="#D9B46A" />
+      <svg viewBox="0 0 24 32" className="h-[3cqi]" aria-hidden>
+        <line x1="12" y1="1" x2="12" y2="31" stroke="#FF7A1A" strokeWidth="1.8" strokeLinecap="round" />
+        <rect x="6" y="8" width="12" height="15" rx="1.6" fill="#F2B24A" />
       </svg>
-      <span className="text-[2.2cqi] font-semibold tracking-[0.32em]" style={{ fontFamily: SERIF, color: "#EEE2C4" }}>{CERT_BRAND.toUpperCase()}</span>
+      <span className="text-[1.9cqi] font-extrabold tracking-[0.34em] text-white">{CERT_BRAND.toUpperCase()}</span>
     </div>
   );
 }
@@ -105,62 +94,62 @@ function Wordmark() {
 /** A4-landscape certificate (297 × 210); every size is in container units so screen and print match. */
 export function Certificate(p: CertificateProps) {
   return (
-    <article
-      className="certificate @container relative aspect-[297/210] w-full overflow-hidden text-[#EDE6D6] shadow-2xl shadow-black/50"
-      style={{ background: "radial-gradient(90% 70% at 50% 38%, #18213A 0%, #0F1629 55%, #080C18 100%)" }}
-    >
-      <div className="pointer-events-none absolute inset-[1.5cqi] border border-[#C9A35B]/70" />
-      <div className="pointer-events-none absolute inset-[2cqi] border border-[#C9A35B]/25" />
-      <Wave />
-      <Wave flip />
+    <article className="certificate @container relative aspect-[297/210] w-full overflow-hidden bg-[#0A0908] text-[#F3EDE4] shadow-2xl shadow-black/60">
+      {/* background: ember glow, racing stripes, giant AJ watermark */}
+      <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(60% 75% at 92% 8%, rgba(255,122,26,0.34), transparent 60%), radial-gradient(45% 55% at 0% 100%, rgba(242,178,74,0.16), transparent 65%)" }} />
+      <div aria-hidden className="absolute -right-[8cqi] bottom-[6cqi] h-[1.1cqi] w-[60cqi] -rotate-[24deg]" style={{ backgroundImage: FIRE }} />
+      <div aria-hidden className="absolute -right-[8cqi] bottom-[3.4cqi] h-[0.45cqi] w-[56cqi] -rotate-[24deg] bg-[#F2B24A]/70" />
+      <p aria-hidden className="pointer-events-none absolute -left-[2cqi] top-[6cqi] select-none text-[46cqi] font-semibold italic leading-none text-white/[0.035]" style={{ fontFamily: SERIF }}>{FOUNDER.monogram.join("")}</p>
+      <div aria-hidden className="absolute inset-x-0 top-0 h-[0.7cqi]" style={{ backgroundImage: FIRE }} />
+      <div aria-hidden className="pointer-events-none absolute inset-[1.8cqi] border border-[#FF7A1A]/35" />
 
-      <div className="relative flex h-full flex-col items-center px-[7cqi] pb-[7cqi] pt-[5.6cqi] text-center [&>*]:shrink-0">
-        <div className="flex w-full items-center justify-between">
+      <div className="relative flex h-full flex-col px-[6cqi] pb-[4.6cqi] pt-[4.4cqi] [&>*]:shrink-0">
+        <div className="flex items-center justify-between">
           <Wordmark />
-          <p className="text-[1.1cqi] tracking-wide text-[#9A927F]">{p.numberLabel} <span className="num text-[#EDE6D6]">{p.certNo}</span></p>
+          <div className="text-right text-[1.1cqi] tracking-wide text-[#9C8F80]">
+            <p>{p.numberLabel} <span className="num font-semibold text-white">{p.certNo}</span></p>
+            <p className="mt-[0.3cqi]">{p.issuedLabel} <span className="font-semibold text-white">{p.issued}</span></p>
+          </div>
         </div>
 
-        <h2 className="mt-[1.4cqi] bg-clip-text text-[5.4cqi] font-semibold leading-none tracking-[0.18em] text-transparent" style={{ fontFamily: SERIF, backgroundImage: GOLD_TEXT }}>
-          {p.heading.toUpperCase()}
-        </h2>
-        <p className="mt-[0.4cqi] text-[2cqi] italic text-[#D9C9A2]" style={{ fontFamily: SERIF }}>{p.subheading}</p>
+        <div className="mt-[2.6cqi] grid grid-cols-[minmax(0,1fr)_25cqi] items-center gap-[4cqi]">
+          <div className="min-w-0">
+            <h2 className="text-[6.6cqi] font-black uppercase leading-[0.9] tracking-[0.06em] text-white">{p.heading}</h2>
+            <p className="mt-[0.6cqi] bg-clip-text text-[2.3cqi] italic text-transparent" style={{ fontFamily: SERIF, backgroundImage: FIRE }}>{p.subheading}</p>
 
-        <p className="mt-[1.8cqi] text-[1.25cqi] tracking-[0.08em] text-[#9A927F]">{p.presentedTo}</p>
-        <p className="mt-[0.4cqi] max-w-full truncate px-[2cqi] text-[4.6cqi] font-medium leading-[1.15]" style={{ fontFamily: SERIF }}>{p.name}</p>
-        <div className="mt-[0.4cqi] h-px w-[46cqi] bg-gradient-to-r from-transparent via-[#C9A35B] to-transparent" />
-        <p className="mt-[1.2cqi] max-w-[70cqi] text-[1.5cqi] leading-snug text-[#CFC6B2]">{p.reason}</p>
+            <p className="mt-[2.6cqi] text-[1.2cqi] uppercase tracking-[0.28em] text-[#9C8F80]">{p.presentedTo}</p>
+            <p className="mt-[0.3cqi] truncate text-[4.8cqi] font-medium leading-[1.1]" style={{ fontFamily: SERIF }}>{p.name}</p>
+            <div className="mt-[0.5cqi] h-[0.25cqi] w-[14cqi]" style={{ backgroundImage: FIRE }} />
+            <p className="mt-[1.2cqi] max-w-[56cqi] text-[1.45cqi] leading-snug text-[#CDBFAE]">{p.reason}</p>
 
-        <p className={cn("num mt-[1.5cqi] text-[4.3cqi] font-semibold leading-none tracking-tight", p.amountTone === "loss" ? "text-[#F0857E]" : "bg-clip-text text-transparent")}
-          style={p.amountTone === "gold" ? { backgroundImage: GOLD_TEXT } : undefined}>{p.amount}</p>
-        <p className="mt-[0.6cqi] text-[1.2cqi] text-[#9A927F]">{p.amountCaption}</p>
+            <div className="mt-[2cqi] flex items-baseline gap-[1.6cqi]">
+              <p className={cn("num text-[4.6cqi] font-extrabold leading-none tracking-tight", p.amountTone === "loss" ? "text-[#FF6B5E]" : "bg-clip-text text-transparent")}
+                style={p.amountTone === "gold" ? { backgroundImage: FIRE } : undefined}>{p.amount}</p>
+              <p className="text-[1.2cqi] text-[#9C8F80]">{p.amountCaption}</p>
+            </div>
+          </div>
+          <div className="aspect-[240/270] w-full"><Monogram top={p.sealTop} bottom={p.sealBottom} /></div>
+        </div>
 
-        <dl className="mt-[1.6cqi] grid w-full max-w-[78cqi] border-y border-[#C9A35B]/30 py-[1.2cqi]" style={{ gridTemplateColumns: `repeat(${p.facts.length}, minmax(0, 1fr))` }}>
+        <dl className="mt-[2.4cqi] grid border-t border-[#FF7A1A]/30 pt-[1.2cqi]" style={{ gridTemplateColumns: `repeat(${p.facts.length}, minmax(0, 1fr))` }}>
           {p.facts.map((f, i) => (
-            <div key={f.label} className={cn("min-w-0 px-[0.8cqi]", i > 0 && "border-l border-[#C9A35B]/20")}>
-              <dt className="truncate text-[1cqi] text-[#9A927F]">{f.label}</dt>
-              <dd className="num mt-[0.3cqi] truncate text-[1.5cqi] font-semibold">{f.value}</dd>
+            <div key={f.label} className={cn("min-w-0 pr-[1cqi]", i > 0 && "border-l border-white/10 pl-[1.2cqi]")}>
+              <dt className="truncate text-[1cqi] uppercase tracking-[0.14em] text-[#9C8F80]">{f.label}</dt>
+              <dd className="num mt-[0.4cqi] truncate text-[1.6cqi] font-bold">{f.value}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-auto grid w-full grid-cols-[1fr_auto_1fr] items-end gap-[3cqi] pt-[1cqi]">
-          {[p.signatures[0], null, p.signatures[1]].map((s) =>
-            s ? (
-              <div key={s.name} className="flex flex-col items-center">
-                <p className="h-[3.2cqi] text-[3.1cqi] leading-none text-[#EBD3A0]" style={{ fontFamily: SCRIPT }}>{s.name}</p>
-                <div className="my-[0.5cqi] h-px w-[22cqi] bg-[#C9A35B]/60" />
-                <p className="text-[1.2cqi] font-medium">{s.name}</p>
-                <p className="text-[1cqi] text-[#9A927F]">{s.role}, {CERT_BRAND}</p>
-              </div>
-            ) : (
-              <div key="seal" className="flex flex-col items-center">
-                <div className="aspect-square w-[11.5cqi]"><Seal top={p.sealTop} bottom={p.sealBottom} /></div>
-                <p className="mt-[0.2cqi] text-[1cqi] text-[#9A927F]">{p.issuedLabel} <span className="text-[#EDE6D6]">{p.issued}</span></p>
-              </div>
-            ),
-          )}
+        <div className="mt-auto flex items-end justify-between gap-[3cqi]">
+          <div>
+            <p className="h-[3.6cqi] text-[3.6cqi] leading-none text-[#FFB347]" style={{ fontFamily: SCRIPT }}>{p.signature.name}</p>
+            <div className="mb-[0.5cqi] mt-[0.4cqi] h-px w-[24cqi] bg-[#FF7A1A]/60" />
+            <p className="text-[1.2cqi] font-semibold">{p.signature.name}</p>
+            <p className="text-[1cqi] text-[#9C8F80]">{p.signature.role}, {CERT_BRAND}</p>
+          </div>
+          <p className="max-w-[40cqi] pb-[0.2cqi] text-center text-[0.85cqi] leading-snug text-[#6F665C]">{p.disclaimer}</p>
+          <div aria-hidden className="w-[22cqi]" />
         </div>
-        <p className="absolute inset-x-[8cqi] bottom-[4.9cqi] text-[0.85cqi] leading-snug text-[#6E6A60]">{p.disclaimer}</p>
       </div>
     </article>
   );

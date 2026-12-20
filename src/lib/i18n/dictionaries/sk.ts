@@ -175,7 +175,7 @@ const sk: Dictionary = {
     netResult: "Čistý výsledok za mesiac", gain: "zhodnotenie", payoutAmount: "Vyplatená suma",
     accountSize: "Veľkosť účtu", programme: "Program", period: "Obdobie", trades: "Obchody", tradingDays: "Obchodné dni",
     winRate: "Úspešnosť", profitFactor: "Profit faktor", paidOnLabel: "Vyplatené", totalPayouts: "Celkovo vyplatené", payoutNo: "Payout",
-    issued: "Vydaný", number: "Č.", ceo: "Generálny riaditeľ", headPerformance: "Vedúca výkonnosti traderov",
+    issued: "Vydaný", number: "Č.", founder: "Zakladateľ",
     disclaimer: "Vydáva obchodný denník Goldwick z výsledkov zapísaných traderom. Nevydáva ho žiadna prop firma ani s ňou nie je spojený.",
     print: "Stiahnuť PDF", back: "Všetky certifikáty",
     errors: { amount: "Zadaj sumu väčšiu ako nula (max. 2 desatinné miesta)", date: "Zadaj platný dátum, nie v budúcnosti", account: "Vyber účet" },
