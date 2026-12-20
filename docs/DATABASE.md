@@ -22,6 +22,7 @@ Migrations: `supabase/migrations/*.sql`. Tests: `supabase/tests` (`pnpm test:db`
 | `daily_journals` | One per user per date: plan, review, notes, emotions[], rule_violations[], mood, discipline_score |
 | `screenshots` | Storage path + kind (before/after/other); belongs to exactly one of trade / journal |
 | `trading_rules`, `rule_checks` | Global rules and daily followed/broken checks |
+| `payouts` | Payout received on an account: `amount numeric(20,2) > 0` (account currency), `paid_on date`, `note`; one certificate each |
 | `fx_rates` | Historical `base/quote` rate per date (unique per user+pair+date) |
 | `import_batches`, `import_mappings` | Import audit trail (undo) and saved column mappings |
 
@@ -40,6 +41,10 @@ Migrations: `supabase/migrations/*.sql`. Tests: `supabase/tests` (`pnpm test:db`
 Additive only: `pnl_source` enum value `manual`; `trades.asset_class` nullable; new columns `trades.entry_mode`
 ('executions' | 'simple', default 'executions'), `trades.tradingview_url` (https://…tradingview.com only), `trades.psychology_notes`;
 `accounts.prop_phase` ('challenge' | 'verification' | 'funded'). Personal accounts use `account_type` 'live' / 'demo'.
+
+## Payouts migration (`20261220000005_payouts.sql`)
+Additive only: new table `payouts` (RLS forced, 4 policies `user_id = auth.uid()`, composite FK `(account_id, user_id)` → accounts,
+`updated_at` trigger, index `(user_id, account_id, paid_on desc)`). Covered by `supabase/tests/rls.test.sql`.
 
 ## Production verification
 `supabase/verify_production.sql` — read-only checklist (tables, RLS, policies, bucket privacy/limits, storage policies, function

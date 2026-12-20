@@ -50,5 +50,16 @@ export function certificateMonths(trades: AnalyticsTrade[], startingBalance: str
   return out.reverse();
 }
 
-/** Stable, human-readable certificate number: EL-202611-<first 6 of account id>. */
-export const certificateNo = (accountId: string, month: string) => `EL-${month.replace("-", "")}-${accountId.replace(/-/g, "").slice(0, 6).toUpperCase()}`;
+const short = (id: string) => id.replace(/-/g, "").slice(0, 6).toUpperCase();
+/** Stable, human-readable certificate numbers: GW-202611-<account> (monthly), GW-P-20261130-<payout> (payout). */
+export const certificateNo = (accountId: string, month: string) => `GW-${month.replace("-", "")}-${short(accountId)}`;
+export const payoutCertificateNo = (payoutId: string, paidOn: string) => `GW-P-${paidOn.replace(/-/g, "")}-${short(payoutId)}`;
+
+/** Sum of this account's payouts up to and including `payout` (same account ⇒ same currency). */
+export function payoutsToDate(payouts: { id: string; account_id: string; amount: string; paid_on: string; created_at: string }[], payout: { id: string; account_id: string; paid_on: string; created_at: string }): DecimalString {
+  const key = (p: { paid_on: string; created_at: string }) => `${p.paid_on}|${p.created_at}`;
+  return payouts
+    .filter((p) => p.account_id === payout.account_id && key(p) <= key(payout))
+    .reduce((acc, p) => acc.plus(p.amount), new D(0))
+    .toString();
+}

@@ -32,7 +32,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const thisMonth = parseISO(`${today.slice(0, 7)}-01`);
   const lastMonth = format(addMonths(thisMonth, -1), "yyyy-MM");
   const lastTrades = toAnalytics(await listTrades(supabase, { fromUtc: dayBounds(`${lastMonth}-01`, profile.timezone).fromUtc, toUtc: dayBounds(`${today.slice(0, 7)}-01`, profile.timezone).fromUtc }));
-  const monthLabel = format(parseISO(`${lastMonth}-01`), "LLLL yyyy", { locale: f.dfLocale });
+  const monthLabel = f.date(`${lastMonth}-15T12:00:00Z`, "UTC", "LLLL yyyy");
   for (const a of accounts) {
     const m = certificateMonths(lastTrades.filter((x) => x.accountId === a.id), null, profile.timezone).find((x) => x.month === lastMonth);
     if (m?.earned) notices.push({ id: `cert-${a.id}-${lastMonth}`, title: fill(t.notices.certificateTitle, { month: monthLabel }), body: fill(t.notices.certificateBody, { account: a.name }), href: `/certificates/${a.id}/${lastMonth}`, tone: "info" });

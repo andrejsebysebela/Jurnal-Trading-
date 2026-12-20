@@ -182,3 +182,14 @@ export interface FxRate {
   rate: string;
   source: string;
 }
+
+export interface Payout {
+  id: string;
+  account_id: string;
+  /** decimal string in the account currency */
+  amount: string;
+  /** "yyyy-MM-dd" */
+  paid_on: string;
+  note: string | null;
+  created_at: string;
+}

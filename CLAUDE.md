@@ -7,8 +7,8 @@ Read `docs/ARCHITECTURE.md` and `docs/CALCULATIONS.md` before changing anything 
 Trades are entered in the **simple journal** (`entry_mode = 'simple'`): pair, direction, risk amount, result, planned RR,
 open/close time, account, screenshots / TradingView link, emotion + psychology notes, notes. Statistics derive from these.
 Accounts are prop firm (challenge / verification / funded) or personal (live / demo), each with its own statistics.
-Monthly certificates (`/certificates`): an account earns one for every finished month with ≥ `CERT_MIN_TRADING_DAYS` (4) trading days;
-computed on the fly from trades (`certificateMonths`, no DB table), printed as one A4-landscape page via `window.print()`.
+Certificates (`/certificates`, issuer brand "Goldwick"): monthly (finished month with ≥ `CERT_MIN_TRADING_DAYS` (4) trading days,
+computed from trades by `certificateMonths`) and payout (one per row in `payouts`); one A4-landscape page via `window.print()`.
 The public landing page lives in `src/components/landing/` (animated CSS colour theme only — the owner rejected all 3D/chart designs: equity ribbon, bull/bear, candlesticks; illustrative figures only).
 Do not reintroduce the removed detailed modules (executions UI, instruments, strategies, journal, playbook, import) unless asked.
 

@@ -11,6 +11,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/cormorant-garamond':
+        specifier: 5.2.6
+        version: 5.2.6
+      '@fontsource/mrs-saint-delafield':
+        specifier: 5.2.5
+        version: 5.2.5
       '@hookform/resolvers':
         specifier: ^7.0.3
         version: 7.0.3(@standard-schema/spec@1.1.0)(react-hook-form@7.91.0(@types/react@19.3.0)(react@19.1.0))(zod@4.6.7)
@@ -233,6 +239,12 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource/cormorant-garamond@5.2.6':
+    resolution: {integrity: sha512-96gARFOXq0U8qwDrB0W5P1/b+ars5kAB7PRo9Lh+JWipGUVuFY2V0VrX6PDZ1uPO0IT/RAADR6hQNCg6DnmGkQ==}
+
+  '@fontsource/mrs-saint-delafield@5.2.5':
+    resolution: {integrity: sha512-4oJqICkb31PKpYzioqMrlQkEfoEVaF9sLf7o4LJH+ilY5lgzfpuHOamRuvEt3+OAYA3qXAAjpmHYhoSiIwMP2g==}
 
   '@hookform/resolvers@7.0.3':
     resolution: {integrity: sha512-beGY1JY6K5cyWlswD4BVf7UTb5MxSjKkjljrRyLPT3KIQzsTU0jOibBKqtdcKqIZYQUUyURed7roLWZtSdAtiQ==}
@@ -3175,6 +3187,10 @@ snapshots:
       react-dom: 19.1.0(react@19.1.0)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource/cormorant-garamond@5.2.6': {}
+
+  '@fontsource/mrs-saint-delafield@5.2.5': {}
 
   '@hookform/resolvers@7.0.3(@standard-schema/spec@1.1.0)(react-hook-form@7.91.0(@types/react@19.3.0)(react@19.1.0))(zod@4.6.7)':
     dependencies:

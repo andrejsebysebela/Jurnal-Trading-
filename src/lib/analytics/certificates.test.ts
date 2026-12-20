@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { certificateMonths, certificateNo, type AnalyticsTrade } from "./index";
+import { certificateMonths, certificateNo, payoutCertificateNo, payoutsToDate, type AnalyticsTrade } from "./index";
 
 let n = 0;
 const tr = (closedAt: string, netPnl: string): AnalyticsTrade => ({
@@ -32,6 +32,20 @@ describe("certificateMonths", () => {
     expect(certificateMonths(trades, null, "UTC", new Date("2024-03-10T12:00:00Z"))[2].gainPct).toBeNull();
   });
   it("formats the certificate number", () => {
-    expect(certificateNo("ab12cd34-0000-0000-0000-000000000000", "2024-01")).toBe("EL-202401-AB12CD");
+    expect(certificateNo("ab12cd34-0000-0000-0000-000000000000", "2024-01")).toBe("GW-202401-AB12CD");
+    expect(payoutCertificateNo("ff00aa11-0000-0000-0000-000000000000", "2024-02-29")).toBe("GW-P-20240229-FF00AA");
+  });
+});
+
+describe("payoutsToDate", () => {
+  const p = (id: string, account_id: string, amount: string, paid_on: string, created_at = "2024-01-01T00:00:00Z") => ({ id, account_id, amount, paid_on, created_at });
+  const all = [p("1", "a", "1000.10", "2024-01-15"), p("2", "a", "2500.25", "2024-02-15"), p("3", "b", "999", "2024-01-10"),
+    p("4", "a", "0.65", "2024-02-15", "2024-02-15T10:00:00Z"), p("5", "a", "400", "2024-03-01")];
+  it("sums only this account's payouts up to this one, exactly", () => {
+    expect(payoutsToDate(all, all[0])).toBe("1000.1");
+    expect(payoutsToDate(all, all[1])).toBe("3500.35"); // same day, created earlier
+    expect(payoutsToDate(all, all[3])).toBe("3501");    // 1000.10 + 2500.25 + 0.65
+    expect(payoutsToDate(all, all[4])).toBe("3901");
+    expect(payoutsToDate(all, all[2])).toBe("999");
   });
 });

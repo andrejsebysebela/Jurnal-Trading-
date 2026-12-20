@@ -27,3 +27,5 @@ export const TRADE_COLUMNS = [
 export const EXECUTION_COLUMNS = ["id,side,executed_at,external_id,sort_index", n(["quantity", "price", "fee", "commission"])].join(",");
 
 export const PROFILE_COLUMNS = ["id,display_name,timezone,base_currency,matching_policy,fx_max_stale_days,onboarded", n(["breakeven_tolerance"])].join(",");
+
+export const PAYOUT_COLUMNS = ["id,account_id,paid_on,note,created_at", n(["amount"])].join(",");

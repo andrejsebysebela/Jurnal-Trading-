@@ -60,13 +60,16 @@ Requested by the owner after first production use:
   animation and the reveal transitions.
 - All figures on the page are illustrative and labelled as such; no user data is used.
 
-## Monthly certificates (2026-12-20, branch `certificates`)
-- `/certificates` lists, per account, the current month's progress (trading days logged out of 4) and every earned month.
-- Rule: a month is earned once it is over and the account has closed trades on ≥ 4 different days (profile timezone),
-  mirroring prop-firm "minimum trading days". Losing months earn one too: it rewards journaling discipline, not profit.
-- `/certificates/[accountId]/[month]` shows the certificate (trader name, account, net result, gain vs. balance at month start,
-  trades, trading days, win rate, profit factor, average R, max drawdown, best trade, number `EL-yyyyMM-xxxxxx`).
-  "Download PDF" prints exactly one A4-landscape page.
-- Topbar notice links to last month's certificate for every account that earned one.
-- Pure logic in `src/lib/analytics/certificates.ts` (hand-verified tests); no new table or migration.
-- Original design (guilloché rosette seal, navy + gold); no prop-firm branding is copied. The footer states it is not a funding or payout certificate.
+## Certificates (2026-12-20, branch `certificates`)
+- Issuer brand on certificates: **Goldwick** (`CERT_BRAND`), signatories `SIGNATORIES` in `src/components/certificates/certificate.tsx`
+  (fictional placeholders "Adrian Vale" / "Elena Marsh" until the owner supplies real ones).
+- Layout follows the prop-firm certificate genre (centred: "CERTIFICATE", presented to, name, amount, account size, programme, date,
+  two signatures, seal, certificate number) with an original look: navy + gold, guilloché wave bands and rosette seal,
+  Cormorant Garamond + Mrs Saint Delafield (OFL, bundled via @fontsource, so screen and PDF match on every machine).
+- **Monthly certificate** `/certificates/[accountId]/[month]`: earned for a finished month with ≥ 4 trading days (profile timezone);
+  net result, gain vs. balance at month start, account size, programme, trading days, trades, win rate, profit factor. No. `GW-yyyyMM-xxxxxx`.
+- **Payout certificate** `/certificates/payout/[id]`: the trader records a payout (amount, date, note) on `/certificates`;
+  shows amount, account size, programme, paid-on date, payout number and total paid to date. No. `GW-P-yyyyMMdd-xxxxxx`.
+- "Download PDF" prints exactly one A4-landscape page. A topbar notice links to last month's certificates.
+- The name printed is the profile display name (never the login email). Disclaimer: not issued by or affiliated with any prop firm.
+- Requires migration `20261220000005_payouts.sql` in production (run in the SQL editor before deploying).

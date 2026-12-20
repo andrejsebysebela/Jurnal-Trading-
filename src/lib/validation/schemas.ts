@@ -83,6 +83,20 @@ export function profileSchema(t: Dictionary) {
   });
 }
 
+/** A payout: positive amount with at most 2 decimals (numeric(20,2)), a real calendar date not after `today` ("yyyy-MM-dd"). */
+export function payoutSchema(t: Dictionary, today: string) {
+  const e = t.certificates.errors;
+  return z.object({
+    accountId: z.string({ error: e.account }).uuid(e.account),
+    amount: z.preprocess(normDec, z.string({ error: e.amount }).regex(/^\d{1,18}(\.\d{1,2})?$/, e.amount).refine((v) => !isZero(v), e.amount)),
+    paidOn: z.string({ error: e.date }).regex(/^\d{4}-\d{2}-\d{2}$/, e.date)
+      .refine((d) => !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().startsWith(d), e.date)
+      .refine((d) => d <= today, e.date),
+    note: z.preprocess(emptyToNull, z.string().max(500, t.trade.errors.tooLong).nullable()).optional(),
+  });
+}
+export type PayoutInput = z.input<ReturnType<typeof payoutSchema>>;
+
 export function flattenErrors(err: z.ZodError): Record<string, string> {
   const out: Record<string, string> = {};
   for (const issue of err.issues) {

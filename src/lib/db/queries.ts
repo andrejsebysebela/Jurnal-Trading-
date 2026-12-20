@@ -2,10 +2,10 @@ import "server-only";
 import { cookies } from "next/headers";
 import type { AnalyticsTrade } from "@/lib/analytics";
 import { emotionKey } from "@/lib/constants";
-import { ACCOUNT_COLUMNS, EXECUTION_COLUMNS, INSTRUMENT_COLUMNS, TRADE_COLUMNS } from "./columns";
+import { ACCOUNT_COLUMNS, EXECUTION_COLUMNS, INSTRUMENT_COLUMNS, PAYOUT_COLUMNS, TRADE_COLUMNS } from "./columns";
 import { FILTER_COOKIE, parseFilters, resolveRange, type GlobalFilters } from "./filters";
 import type { UserContext } from "./session";
-import type { Account, DailyJournal, FxRate, Instrument, Screenshot, Strategy, Tag, TradeRow, TradeWithRelations, TradingRule } from "./types";
+import type { Account, DailyJournal, Payout, FxRate, Instrument, Screenshot, Strategy, Tag, TradeRow, TradeWithRelations, TradingRule } from "./types";
 
 type SB = UserContext["supabase"];
 const PAGE = 1000;
@@ -32,6 +32,14 @@ export async function listAccounts(sb: SB): Promise<Account[]> {
   const { data, error } = await sb.from("accounts").select(ACCOUNT_COLUMNS).order("created_at");
   if (error) throw new Error(error.message);
   return (data ?? []) as unknown as Account[];
+}
+
+export async function listPayouts(sb: SB, accountId?: string): Promise<Payout[]> {
+  let q = sb.from("payouts").select(PAYOUT_COLUMNS).order("paid_on", { ascending: false }).order("created_at", { ascending: false });
+  if (accountId) q = q.eq("account_id", accountId);
+  const { data, error } = await q;
+  if (error) throw new Error(error.message);
+  return (data ?? []) as unknown as Payout[];
 }
 
 export async function listInstruments(sb: SB): Promise<Instrument[]> {
