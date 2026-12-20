@@ -32,8 +32,8 @@ describe("certificateMonths", () => {
     expect(certificateMonths(trades, null, "UTC", new Date("2024-03-10T12:00:00Z"))[2].gainPct).toBeNull();
   });
   it("formats the certificate number", () => {
-    expect(certificateNo("ab12cd34-0000-0000-0000-000000000000", "2024-01")).toBe("GW-202401-AB12CD");
-    expect(payoutCertificateNo("ff00aa11-0000-0000-0000-000000000000", "2024-02-29")).toBe("GW-P-20240229-FF00AA");
+    expect(certificateNo("ab12cd34-0000-0000-0000-000000000000", "2024-01")).toBe("VQ-202401-AB12CD");
+    expect(payoutCertificateNo("ff00aa11-0000-0000-0000-000000000000", "2024-02-29")).toBe("VQ-P-20240229-FF00AA");
   });
 });
 

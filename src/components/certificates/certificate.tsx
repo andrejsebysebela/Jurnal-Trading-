@@ -1,12 +1,12 @@
-import "@fontsource/cormorant-garamond/500.css";
-import "@fontsource/cormorant-garamond/600.css";
-import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource/playfair-display/600.css";
+import "@fontsource/playfair-display/700.css";
+import "@fontsource/playfair-display/600-italic.css";
 import "@fontsource/mrs-saint-delafield/400.css";
 import { cn } from "@/lib/utils/cn";
 
-/** Issuer brand and the founder who signs every certificate (monogram shown in the emblem). */
-export const CERT_BRAND = "Goldwick";
-export const FOUNDER = { name: "Andrej Šebela", monogram: ["A", "J"] as const };
+/** Issuer brand and the founder's mark: "AJ" is both the emblem and the signature. */
+export const CERT_BRAND = "Velqor";
+export const FOUNDER = { initials: "AJ", monogram: ["A", "J"] as const };
 
 export interface CertificateProps {
   heading: string;
@@ -28,7 +28,7 @@ export interface CertificateProps {
   sealBottom: string;
 }
 
-const SERIF = '"Cormorant Garamond", "Iowan Old Style", Georgia, serif';
+const SERIF = '"Playfair Display", "Iowan Old Style", Georgia, serif';
 const SCRIPT = '"Mrs Saint Delafield", "Snell Roundhand", cursive';
 const FIRE = "linear-gradient(100deg, #FFB347 0%, #FF7A1A 45%, #E4570F 70%, #F2C14E 100%)";
 
@@ -67,14 +67,24 @@ function Monogram({ top, bottom }: { top: string; bottom: string }) {
       <polygon points={hexagon(120, 120, 74)} fill="url(#aj-core)" stroke="url(#aj-fire)" strokeWidth="2.2" />
       <polygon points={hexagon(120, 120, 66)} fill="none" stroke="#F2B24A" strokeWidth="0.6" opacity="0.7" />
       <text fill="#FF9A3C" fontSize="7.4" letterSpacing="3.4" fontWeight="700">
-        <textPath href="#aj-arc" startOffset="1%">{`${FOUNDER.name.toUpperCase()} · ${CERT_BRAND.toUpperCase()} · ${FOUNDER.name.toUpperCase()} · ${CERT_BRAND.toUpperCase()} ·`}</textPath>
+        <textPath href="#aj-arc" startOffset="1%">{`${CERT_BRAND.toUpperCase()} · NQ · DISCIPLINE · ${CERT_BRAND.toUpperCase()} · NQ · DISCIPLINE ·`}</textPath>
       </text>
       {/* A, then a J whose stem cuts through the A's right leg and hooks beneath it */}
       <text x="104" y="152" textAnchor="middle" fill="url(#aj-gold)" fontFamily={SERIF} fontWeight="600" fontSize="96">{a}</text>
-      <text x="140" y="150" textAnchor="middle" fill="url(#aj-fire)" fontFamily={SERIF} fontWeight="600" fontStyle="italic" fontSize="96" stroke="#0B0806" strokeWidth="2.5" paintOrder="stroke">{j}</text>
+      <text x="140" y="150" textAnchor="middle" fill="url(#aj-fire)" fontFamily={SERIF} fontWeight="700" fontSize="96" stroke="#0B0806" strokeWidth="2.5" paintOrder="stroke">{j}</text>
       {/* ribbon with the period */}
       <path d="M22 222 h196 l-12 14 12 14 h-196 l12 -14 z" fill="url(#aj-fire)" />
       <text x="120" y="240" textAnchor="middle" fill="#120A04" fontSize="11" fontWeight="800" letterSpacing="2">{`${top} ${bottom}`.toUpperCase()}</text>
+    </svg>
+  );
+}
+
+/** Autograph: the initials in a pen script with one fast underline stroke. */
+function Signature({ initials }: { initials: string }) {
+  return (
+    <svg viewBox="0 0 220 80" className="-ml-[0.6cqi] h-[6cqi]" role="img" aria-label={initials}>
+      <text x="14" y="58" fill="#FFB347" fontFamily={SCRIPT} fontSize="74">{initials}</text>
+      <path d="M8 68 C 70 60, 140 52, 206 36" fill="none" stroke="#FFB347" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }
@@ -99,7 +109,7 @@ export function Certificate(p: CertificateProps) {
       <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(60% 75% at 92% 8%, rgba(255,122,26,0.34), transparent 60%), radial-gradient(45% 55% at 0% 100%, rgba(242,178,74,0.16), transparent 65%)" }} />
       <div aria-hidden className="absolute -right-[8cqi] bottom-[6cqi] h-[1.1cqi] w-[60cqi] -rotate-[24deg]" style={{ backgroundImage: FIRE }} />
       <div aria-hidden className="absolute -right-[8cqi] bottom-[3.4cqi] h-[0.45cqi] w-[56cqi] -rotate-[24deg] bg-[#F2B24A]/70" />
-      <p aria-hidden className="pointer-events-none absolute -left-[2cqi] top-[6cqi] select-none text-[46cqi] font-semibold italic leading-none text-white/[0.035]" style={{ fontFamily: SERIF }}>{FOUNDER.monogram.join("")}</p>
+      <p aria-hidden className="pointer-events-none absolute -left-[2cqi] top-[6cqi] select-none text-[46cqi] font-semibold leading-none text-white/[0.035]" style={{ fontFamily: SERIF }}>{FOUNDER.monogram.join("")}</p>
       <div aria-hidden className="absolute inset-x-0 top-0 h-[0.7cqi]" style={{ backgroundImage: FIRE }} />
       <div aria-hidden className="pointer-events-none absolute inset-[1.8cqi] border border-[#FF7A1A]/35" />
 
@@ -118,7 +128,7 @@ export function Certificate(p: CertificateProps) {
             <p className="mt-[0.6cqi] bg-clip-text text-[2.3cqi] italic text-transparent" style={{ fontFamily: SERIF, backgroundImage: FIRE }}>{p.subheading}</p>
 
             <p className="mt-[2.6cqi] text-[1.2cqi] uppercase tracking-[0.28em] text-[#9C8F80]">{p.presentedTo}</p>
-            <p className="mt-[0.3cqi] truncate text-[4.8cqi] font-medium leading-[1.1]" style={{ fontFamily: SERIF }}>{p.name}</p>
+            <p className="mt-[0.3cqi] truncate text-[4.6cqi] font-semibold leading-[1.15]" style={{ fontFamily: SERIF }}>{p.name}</p>
             <div className="mt-[0.5cqi] h-[0.25cqi] w-[14cqi]" style={{ backgroundImage: FIRE }} />
             <p className="mt-[1.2cqi] max-w-[56cqi] text-[1.45cqi] leading-snug text-[#CDBFAE]">{p.reason}</p>
 
@@ -142,10 +152,10 @@ export function Certificate(p: CertificateProps) {
 
         <div className="mt-auto flex items-end justify-between gap-[3cqi]">
           <div>
-            <p className="h-[3.6cqi] text-[3.6cqi] leading-none text-[#FFB347]" style={{ fontFamily: SCRIPT }}>{p.signature.name}</p>
-            <div className="mb-[0.5cqi] mt-[0.4cqi] h-px w-[24cqi] bg-[#FF7A1A]/60" />
-            <p className="text-[1.2cqi] font-semibold">{p.signature.name}</p>
-            <p className="text-[1cqi] text-[#9C8F80]">{p.signature.role}, {CERT_BRAND}</p>
+            <Signature initials={p.signature.name} />
+            <div className="mb-[0.5cqi] h-px w-[22cqi] bg-[#FF7A1A]/60" />
+            <p className="text-[1.15cqi] font-semibold tracking-wide">{p.signature.role}</p>
+            <p className="text-[1cqi] text-[#9C8F80]">{CERT_BRAND}</p>
           </div>
           <p className="max-w-[40cqi] pb-[0.2cqi] text-center text-[0.85cqi] leading-snug text-[#6F665C]">{p.disclaimer}</p>
           <div aria-hidden className="w-[22cqi]" />

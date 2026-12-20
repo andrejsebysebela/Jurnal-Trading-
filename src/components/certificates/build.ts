@@ -21,7 +21,7 @@ function common({ t, account, name }: Ctx) {
   const C = t.certificates;
   return {
     heading: C.heading, presentedTo: C.presentedTo, name, numberLabel: C.number, issuedLabel: C.issued, disclaimer: C.disclaimer,
-    signature: { name: FOUNDER.name, role: C.founder },
+    signature: { name: FOUNDER.initials, role: C.founder },
     programme: t.account.phase[accountPhaseKey(account)],
   };
 }

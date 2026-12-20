@@ -176,7 +176,7 @@ const en = {
     accountSize: "Account size", programme: "Programme", period: "Period", trades: "Trades", tradingDays: "Trading days",
     winRate: "Win rate", profitFactor: "Profit factor", paidOnLabel: "Paid on", totalPayouts: "Total payouts to date", payoutNo: "Payout",
     issued: "Issued", number: "No.", founder: "Founder",
-    disclaimer: "Issued by the Goldwick trading journal from results recorded by the trader. Not issued by, or affiliated with, any prop firm.",
+    disclaimer: "Issued by the Velqor trading journal from results recorded by the trader. Not issued by, or affiliated with, any prop firm.",
     print: "Download PDF", back: "All certificates",
     errors: { amount: "Enter an amount greater than zero (max. 2 decimals)", date: "Enter a valid date, not in the future", account: "Choose an account" },
   },

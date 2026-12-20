@@ -61,15 +61,15 @@ Requested by the owner after first production use:
 - All figures on the page are illustrative and labelled as such; no user data is used.
 
 ## Certificates (2026-12-20, branch `certificates`)
-- Issuer brand on certificates: **Goldwick** (`CERT_BRAND`), signatories `SIGNATORIES` in `src/components/certificates/certificate.tsx`
+- Issuer brand on certificates: **Velqor** (`CERT_BRAND`), signatories `SIGNATORIES` in `src/components/certificates/certificate.tsx`
   (fictional placeholders "Adrian Vale" / "Elena Marsh" until the owner supplies real ones).
 - Layout follows the prop-firm certificate genre (centred: "CERTIFICATE", presented to, name, amount, account size, programme, date,
   two signatures, seal, certificate number) with an original look: navy + gold, guilloché wave bands and rosette seal,
   Cormorant Garamond + Mrs Saint Delafield (OFL, bundled via @fontsource, so screen and PDF match on every machine).
 - **Monthly certificate** `/certificates/[accountId]/[month]`: earned for a finished month with ≥ 4 trading days (profile timezone);
-  net result, gain vs. balance at month start, account size, programme, trading days, trades, win rate, profit factor. No. `GW-yyyyMM-xxxxxx`.
+  net result, gain vs. balance at month start, account size, programme, trading days, trades, win rate, profit factor. No. `VQ-yyyyMM-xxxxxx`.
 - **Payout certificate** `/certificates/payout/[id]`: the trader records a payout (amount, date, note) on `/certificates`;
-  shows amount, account size, programme, paid-on date, payout number and total paid to date. No. `GW-P-yyyyMMdd-xxxxxx`.
+  shows amount, account size, programme, paid-on date, payout number and total paid to date. No. `VQ-P-yyyyMMdd-xxxxxx`.
 - "Download PDF" prints exactly one A4-landscape page. A topbar notice links to last month's certificates.
 - The name printed is the profile display name (never the login email). Disclaimer: not issued by or affiliated with any prop firm.
 - Requires migration `20261220000005_payouts.sql` in production (run in the SQL editor before deploying).

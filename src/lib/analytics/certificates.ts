@@ -51,9 +51,9 @@ export function certificateMonths(trades: AnalyticsTrade[], startingBalance: str
 }
 
 const short = (id: string) => id.replace(/-/g, "").slice(0, 6).toUpperCase();
-/** Stable, human-readable certificate numbers: GW-202611-<account> (monthly), GW-P-20261130-<payout> (payout). */
-export const certificateNo = (accountId: string, month: string) => `GW-${month.replace("-", "")}-${short(accountId)}`;
-export const payoutCertificateNo = (payoutId: string, paidOn: string) => `GW-P-${paidOn.replace(/-/g, "")}-${short(payoutId)}`;
+/** Stable, human-readable certificate numbers: VQ-202611-<account> (monthly), VQ-P-20261130-<payout> (payout). */
+export const certificateNo = (accountId: string, month: string) => `VQ-${month.replace("-", "")}-${short(accountId)}`;
+export const payoutCertificateNo = (payoutId: string, paidOn: string) => `VQ-P-${paidOn.replace(/-/g, "")}-${short(payoutId)}`;
 
 /** Sum of this account's payouts up to and including `payout` (same account ⇒ same currency). */
 export function payoutsToDate(payouts: { id: string; account_id: string; amount: string; paid_on: string; created_at: string }[], payout: { id: string; account_id: string; paid_on: string; created_at: string }): DecimalString {
