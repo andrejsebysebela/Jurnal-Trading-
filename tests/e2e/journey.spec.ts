@@ -42,6 +42,10 @@ test("simple journal: accounts → trades → statistics → Slovak", async ({ p
   await page.fill("#password", "password123");
   await page.click("button[type=submit]");
   await page.waitForURL("**/dashboard");
+  // The landing page stays reachable when signed in, so the app can still be installed.
+  await page.goto("/");
+  await page.getByRole("link", { name: "Open the app" }).first().click();
+  await page.waitForURL("**/dashboard**");
   await expect(page.getByRole("heading", { name: "Create an account" })).toBeVisible();
 
   // Accounts: prop firm (verification) + personal (live)
@@ -69,7 +73,7 @@ test("simple journal: accounts → trades → statistics → Slovak", async ({ p
   // Dark dropdown options (bug: white-on-white option lists on Windows)
   await page.goto("/trades/new");
   const opt = await page.locator("select option").nth(1).evaluate((o) => [getComputedStyle(o).backgroundColor, getComputedStyle(o).color]);
-  expect(opt).toEqual(["rgb(20, 25, 34)", "rgb(245, 245, 245)"]); // dark background, light text
+  expect(opt).toEqual(["rgb(22, 19, 15)", "rgb(243, 237, 228)"]); // dark background, light text
 
   // Validation: bad TradingView link + close before open
   await addTrade(page, { account: "FTMO 100k (USD)", pair: "eurusd", dir: "Long", open: "2026-11-05T09:00", close: "2026-11-05T08:00", risk: "100", result: "250", tv: "https://evil.example.com/x" });

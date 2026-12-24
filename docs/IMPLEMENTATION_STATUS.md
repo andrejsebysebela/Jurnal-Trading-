@@ -55,10 +55,15 @@ Requested by the owner after first production use:
   amber glows over the dark background (pure CSS, `.landing-glow*` in `globals.css`), fine grain and a readability vignette.
 - Owner feedback 2026-11-11: no 3D, no charts (equity ribbon, bull/bear figures and candlestick chart were all rejected);
   three.js / @react-three/fiber were removed from the dependencies.
-- Signed-in users are redirected to `/dashboard`; anonymous users see the landing page (previously redirected to `/login`).
+- Everyone can open `/`; signed-in users get an "Open the app" button instead of sign-up (changed 2026-12-24, previously redirected).
 - Accessibility: background is decorative (`aria-hidden`), copy is real HTML; `prefers-reduced-motion` stops the glow
   animation and the reveal transitions.
 - All figures on the page are illustrative and labelled as such; no user data is used.
+
+## Installable app (2026-12-24, branch `install-app`)
+- The site is a PWA: `src/app/manifest.ts` + PNG icons; the installed app starts at `/dashboard`. The manifest is excluded from the auth middleware.
+- The landing page was rewritten (all modules incl. Kitchen) with an install button (`beforeinstallprompt`) and steps for iPhone, Android and computer.
+- No service worker: the app needs a connection.
 
 ## Certificates (2026-12-20, branch `certificates`)
 - Issuer brand on certificates: **Velqor** (`CERT_BRAND`), signatories `SIGNATORIES` in `src/components/certificates/certificate.tsx`

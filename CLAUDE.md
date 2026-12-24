@@ -15,6 +15,8 @@ Kitchen (added 2026-12-24 at the owner's request): `/recipes` (recipes entered b
 video/YouTube/Instagram/web is planned but not built (needs an Anthropic API key the owner has not provided yet).
 Brand (decided 2026-12-20): **Velqor** — name, V-mark and paths in `src/lib/brand.ts`; black & ember palette (orange accent token `gold`) matching the certificates. Internal cookie/localStorage keys keep the old `edgelog` prefix on purpose (renaming would reset users' settings).
 The public landing page lives in `src/components/landing/` (animated CSS colour theme only — the owner rejected all 3D/chart designs: equity ribbon, bull/bear, candlesticks; illustrative figures only).
+Audience (decided 2026-12-24): the owner and friends, not for sale. The site installs as an app (PWA: `src/app/manifest.ts`, icons in
+`public/icons`); `/` shows the install steps and stays reachable when signed in.
 Do not reintroduce the removed detailed modules (executions UI, instruments, strategies, journal, playbook, import) unless asked.
 
 ## Internationalisation

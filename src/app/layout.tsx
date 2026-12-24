@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Toaster } from "sonner";
@@ -9,7 +9,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Velqor", template: "%s · Velqor" },
   description: "Trading journal & performance statistics.",
+  appleWebApp: { capable: true, title: "Velqor", statusBarStyle: "black" },
 };
+
+export const viewport: Viewport = { themeColor: "#0a0908" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();

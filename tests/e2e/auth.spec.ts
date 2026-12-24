@@ -8,15 +8,26 @@ import { expect, test } from "@playwright/test";
 const url = process.env.E2E_SUPABASE_URL ?? "http://127.0.0.1:54321";
 const serviceKey = process.env.E2E_SUPABASE_SERVICE_KEY;
 
-test("public 3D landing page renders and leads to sign-up", async ({ page }) => {
+test("public landing page renders and leads to sign-up", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your edge.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your whole system.");
   await page.getByRole("link", { name: "Create account" }).first().click();
   await page.waitForURL("**/signup");
   expect(errors).toEqual([]);
+});
+
+test("the app is installable without signing in", async ({ page, request }) => {
+  const res = await request.get("/manifest.webmanifest", { maxRedirects: 0 });
+  expect(res.status()).toBe(200);
+  const manifest = await res.json();
+  expect(manifest).toMatchObject({ display: "standalone", start_url: "/dashboard" });
+  for (const icon of manifest.icons) expect((await request.get(icon.src, { maxRedirects: 0 })).status()).toBe(200);
+  await page.goto("/");
+  await page.getByRole("link", { name: "Get the app" }).click();
+  await expect(page.getByRole("heading", { name: "Install Velqor" })).toBeInViewport();
 });
 
 test("forgot password page never reveals whether an email exists", async ({ page }) => {
