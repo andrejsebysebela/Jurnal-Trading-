@@ -12,7 +12,7 @@ const sk: Dictionary = {
   },
   nav: {
     journal: "Denník", management: "Správa", dashboard: "Prehľad", trades: "Obchody", calendar: "Kalendár",
-    statistics: "Štatistiky", certificates: "Certifikáty", accounts: "Účty", settings: "Nastavenia", collapse: "Zbaliť", expand: "Rozbaliť panel",
+    statistics: "Štatistiky", certificates: "Certifikáty", kitchen: "Kuchyňa", recipes: "Recepty", mealPlan: "Jedálniček", accounts: "Účty", settings: "Nastavenia", collapse: "Zbaliť", expand: "Rozbaliť panel",
     openMenu: "Otvoriť menu", closeMenu: "Zavrieť menu",
   },
   topbar: {
@@ -160,6 +160,26 @@ const sk: Dictionary = {
     },
     final: { title: "Začni budovať svoju výhodu ešte dnes.", body: "Účet vytvoríš za minútu. Tvoje dáta zostávajú súkromné, chránené zabezpečením na úrovni riadkov databázy." },
     footer: "© {year} Velqor · Obchodný denník",
+  },
+  recipes: {
+    title: "Recepty", subtitle: "Tvoja kuchárka. Ulož recept so surovinami a postupom, roztriedený podľa jedla.",
+    add: "Pridať recept", edit: "Upraviť recept", empty: "Zatiaľ žiadne recepty", emptyBody: "Pridaj prvý recept a potom ho môžeš naplánovať v jedálničku.",
+    categories: { breakfast: "Raňajky", soup: "Polievka", main: "Hlavné jedlo", dinner: "Večera", dessert: "Zákusok", snack: "Desiata / olovrant" },
+    slots: { breakfast: "Raňajky", lunch: "Obed", dinner: "Večera", dessert: "Zákusok" },
+    name: "Názov", category: "Kategória", servings: "Porcie", source: "Odkaz na zdroj (YouTube, Instagram, web)",
+    ingredients: "Suroviny", ingredient: "Surovina", quantity: "Množstvo", unit: "Jednotka", addIngredient: "Pridať surovinu", removeIngredient: "Odstrániť surovinu",
+    steps: "Postup (každý krok na nový riadok)", stepsTitle: "Postup", note: "Poznámka", namePlaceholder: "napr. Palacinky", unitPlaceholder: "g, ml, ks", stepsPlaceholder: "Múku zmiešaj s mliekom…",
+    saved: "Recept uložený", deleted: "Recept zmazaný", delete: "Zmazať recept", deleteBody: "Recept sa odstráni aj z jedálnička.",
+    openSource: "Otvoriť zdroj", back: "Všetky recepty", servingsN: "Porcie: {n}", noIngredients: "Bez surovín.", noSteps: "Bez postupu.", all: "Všetko",
+    plan: {
+      title: "Jedálniček", subtitle: "Čo variť tento týždeň. Vyber jedlá sám alebo nechaj týždeň naplniť tlačidlom Náhodne.",
+      random: "Náhodne", randomTitle: "Naplánovať týždeň náhodne?", randomBody: "Raňajky, obed a večera na tento týždeň sa vyplnia náhodnými receptami. Jedlá, ktoré už máš na tento týždeň naplánované, sa nahradia.",
+      randomDone: "Týždeň naplánovaný", randomEmpty: "Najprv pridaj recept na raňajky, hlavné jedlo alebo večeru.",
+      prevWeek: "Predchádzajúci týždeň", nextWeek: "Ďalší týždeň", thisWeek: "Tento týždeň", none: "— nič —", cleared: "Jedlo odstránené", planned: "Jedlo naplánované",
+      shopping: "Nákupný zoznam", shoppingTitle: "Nákup na {day}", shoppingEmpty: "Na tento deň nie je nič naplánované.", toTaste: "podľa chuti", plusToTaste: "+ podľa chuti",
+      bought: "Kúpené {done} z {total}", meals: "Jedlá", back: "Späť na týždeň",
+    },
+    errors: { title: "Zadaj názov (max. 200 znakov)", category: "Vyber kategóriu", quantity: "Zadaj kladné číslo (max. 3 desatinné miesta)", url: "Zadaj platný odkaz http(s)", ingredient: "Zadaj názov suroviny", tooMany: "Najviac 60 surovín", day: "Neplatný dátum" },
   },
   certificates: {
     title: "Certifikáty", subtitle: "Za každý mesiac so zápisom obchodov aspoň v {days} obchodných dňoch dostaneš certifikát a za každý payout ďalší.",

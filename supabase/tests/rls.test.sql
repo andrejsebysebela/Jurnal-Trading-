@@ -24,6 +24,21 @@ select save_trade(
   '[{"side":"buy","quantity":"2","price":"5000","executed_at":"2024-03-05T14:30:00Z","fee":"2.1"},
     {"side":"sell","quantity":"2","price":"5010","executed_at":"2024-03-05T15:00:00Z","fee":"2.1"}]'::jsonb);
 insert into payouts (account_id, amount, paid_on) values ('aaaaaaaa-0000-0000-0000-000000000001', 2500.50, '2024-03-31');
+insert into recipes (id, title, category, ingredients) values ('aaaaaaaa-0000-0000-0000-0000000000c1', 'Palacinky', 'breakfast', '[{"name":"Múka","quantity":"250","unit":"g"}]');
+insert into meal_plan (day, slot, recipe_id) values ('2024-03-04', 'breakfast', 'aaaaaaaa-0000-0000-0000-0000000000c1');
+insert into shopping_checks (day, item_key) values ('2024-03-04', 'múka|g');
+do $$ begin
+  begin
+    insert into recipes (title, category) values ('x', 'lunch');
+    raise exception 'unknown recipe category accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    insert into meal_plan (day, slot, recipe_id) values ('2024-03-04', 'breakfast', 'aaaaaaaa-0000-0000-0000-0000000000c1');
+    raise exception 'two meals in one slot accepted';
+  exception when unique_violation then null;
+  end;
+end $$;
 do $$ begin
   assert (select amount from payouts) = 2500.50, 'alice payout missing';
   begin
@@ -43,12 +58,18 @@ do $$ begin
   assert (select count(*) from trades) = 0, 'RLS leak: trades';
   assert (select count(*) from executions) = 0, 'RLS leak: executions';
   assert (select count(*) from payouts) = 0, 'RLS leak: payouts';
+  assert (select count(*) from recipes) = 0, 'RLS leak: recipes';
+  assert (select count(*) from meal_plan) = 0, 'RLS leak: meal_plan';
+  assert (select count(*) from shopping_checks) = 0, 'RLS leak: shopping_checks';
   assert (select count(*) from profiles) = 1, 'RLS leak: profiles';
 end $$;
 
 -- Bob cannot update/delete Alice rows (silently 0 rows)
 update trades set net_pnl = 0;
 update payouts set amount = 1;
+update recipes set title = 'hacked';
+delete from meal_plan;
+delete from shopping_checks;
 delete from accounts;
 
 -- Bob cannot attach a trade to Alice's account (composite FK)
@@ -63,6 +84,11 @@ do $$ begin
   begin
     insert into payouts (account_id, amount, paid_on) values ('aaaaaaaa-0000-0000-0000-000000000001', 100, '2024-03-31');
     raise exception 'cross-user payout FK accepted';
+  exception when foreign_key_violation then null;
+  end;
+  begin
+    insert into meal_plan (day, slot, recipe_id) values ('2024-03-05', 'lunch', 'aaaaaaaa-0000-0000-0000-0000000000c1');
+    raise exception 'cross-user meal_plan FK accepted';
   exception when foreign_key_violation then null;
   end;
   -- Bob cannot insert rows owned by Alice
@@ -104,6 +130,9 @@ do $$ begin
   assert (select net_pnl from trades) = 995.8, 'alice trade modified by bob';
   assert (select count(*) from accounts) = 1, 'alice account deleted by bob';
   assert (select amount from payouts) = 2500.50, 'alice payout modified or deleted by bob';
+  assert (select title from recipes) = 'Palacinky', 'alice recipe modified by bob';
+  assert (select count(*) from meal_plan) = 1, 'alice meal plan deleted by bob';
+  assert (select count(*) from shopping_checks) = 1, 'alice shopping check deleted by bob';
   assert (select count(*) from storage.objects) = 0, 'storage leak';
 end $$;
 

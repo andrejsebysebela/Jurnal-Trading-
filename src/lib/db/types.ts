@@ -193,3 +193,23 @@ export interface Payout {
   note: string | null;
   created_at: string;
 }
+
+export interface Recipe {
+  id: string;
+  title: string;
+  category: import("@/lib/recipes").RecipeCategory;
+  servings: number | null;
+  ingredients: import("@/lib/recipes").Ingredient[];
+  steps: string;
+  source_url: string | null;
+  note: string | null;
+  created_at: string;
+}
+
+export interface MealPlanRow {
+  id: string;
+  /** "yyyy-MM-dd" */
+  day: string;
+  slot: import("@/lib/recipes").MealSlot;
+  recipe_id: string;
+}

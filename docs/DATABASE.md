@@ -23,6 +23,9 @@ Migrations: `supabase/migrations/*.sql`. Tests: `supabase/tests` (`pnpm test:db`
 | `screenshots` | Storage path + kind (before/after/other); belongs to exactly one of trade / journal |
 | `trading_rules`, `rule_checks` | Global rules and daily followed/broken checks |
 | `payouts` | Payout received on an account: `amount numeric(20,2) > 0` (account currency), `paid_on date`, `note`; one certificate each |
+| `recipes` | Kitchen recipe: `title`, `category` (breakfast/soup/main/dinner/dessert/snack), `servings`, `ingredients jsonb` (`[{name, quantity: decimal string \| null, unit}]`), `steps`, `source_url`, `note` |
+| `meal_plan` | One recipe per `(day, slot)`; slot breakfast/lunch/dinner/dessert; composite FK `(recipe_id, user_id)` → recipes, cascade |
+| `shopping_checks` | Ticked shopping-list lines per day: PK `(user_id, day, item_key)`, `item_key` = normalised `name|unit` |
 | `fx_rates` | Historical `base/quote` rate per date (unique per user+pair+date) |
 | `import_batches`, `import_mappings` | Import audit trail (undo) and saved column mappings |
 
@@ -45,6 +48,10 @@ Additive only: `pnl_source` enum value `manual`; `trades.asset_class` nullable; 
 ## Payouts migration (`20261220000005_payouts.sql`)
 Additive only: new table `payouts` (RLS forced, 4 policies `user_id = auth.uid()`, composite FK `(account_id, user_id)` → accounts,
 `updated_at` trigger, index `(user_id, account_id, paid_on desc)`). Covered by `supabase/tests/rls.test.sql`.
+
+## Recipes migration (`20261224000006_recipes.sql`)
+Additive only: tables `recipes`, `meal_plan`, `shopping_checks` (RLS forced, 4 policies `user_id = auth.uid()` each, grants to
+`authenticated`, `updated_at` trigger on recipes). Covered by `supabase/tests/rls.test.sql`.
 
 ## Production verification
 `supabase/verify_production.sql` — read-only checklist (tables, RLS, policies, bucket privacy/limits, storage policies, function

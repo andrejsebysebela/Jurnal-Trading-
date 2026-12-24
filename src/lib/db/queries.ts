@@ -2,10 +2,10 @@ import "server-only";
 import { cookies } from "next/headers";
 import type { AnalyticsTrade } from "@/lib/analytics";
 import { emotionKey } from "@/lib/constants";
-import { ACCOUNT_COLUMNS, EXECUTION_COLUMNS, INSTRUMENT_COLUMNS, PAYOUT_COLUMNS, TRADE_COLUMNS } from "./columns";
+import { ACCOUNT_COLUMNS, EXECUTION_COLUMNS, INSTRUMENT_COLUMNS, MEAL_PLAN_COLUMNS, PAYOUT_COLUMNS, RECIPE_COLUMNS, TRADE_COLUMNS } from "./columns";
 import { FILTER_COOKIE, parseFilters, resolveRange, type GlobalFilters } from "./filters";
 import type { UserContext } from "./session";
-import type { Account, DailyJournal, Payout, FxRate, Instrument, Screenshot, Strategy, Tag, TradeRow, TradeWithRelations, TradingRule } from "./types";
+import type { Account, DailyJournal, MealPlanRow, Payout, Recipe, FxRate, Instrument, Screenshot, Strategy, Tag, TradeRow, TradeWithRelations, TradingRule } from "./types";
 
 type SB = UserContext["supabase"];
 const PAGE = 1000;
@@ -40,6 +40,31 @@ export async function listPayouts(sb: SB, accountId?: string): Promise<Payout[]>
   const { data, error } = await q;
   if (error) throw new Error(error.message);
   return (data ?? []) as unknown as Payout[];
+}
+
+export async function listRecipes(sb: SB): Promise<Recipe[]> {
+  const { data, error } = await sb.from("recipes").select(RECIPE_COLUMNS).order("title");
+  if (error) throw new Error(error.message);
+  return (data ?? []) as unknown as Recipe[];
+}
+
+export async function getRecipe(sb: SB, id: string): Promise<Recipe | null> {
+  const { data, error } = await sb.from("recipes").select(RECIPE_COLUMNS).eq("id", id).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data as unknown as Recipe | null;
+}
+
+/** Meal plan rows for days `from`..`to` inclusive ("yyyy-MM-dd"). */
+export async function listMealPlan(sb: SB, from: string, to: string): Promise<MealPlanRow[]> {
+  const { data, error } = await sb.from("meal_plan").select(MEAL_PLAN_COLUMNS).gte("day", from).lte("day", to);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as unknown as MealPlanRow[];
+}
+
+export async function listShoppingChecks(sb: SB, day: string): Promise<string[]> {
+  const { data, error } = await sb.from("shopping_checks").select("item_key").eq("day", day);
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((r) => r.item_key as string);
 }
 
 export async function listInstruments(sb: SB): Promise<Instrument[]> {

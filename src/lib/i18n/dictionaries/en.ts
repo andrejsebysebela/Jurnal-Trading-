@@ -12,7 +12,7 @@ const en = {
   },
   nav: {
     journal: "Journal", management: "Management", dashboard: "Dashboard", trades: "Trades", calendar: "Calendar",
-    statistics: "Statistics", certificates: "Certificates", accounts: "Accounts", settings: "Settings", collapse: "Collapse", expand: "Expand sidebar",
+    statistics: "Statistics", certificates: "Certificates", kitchen: "Kitchen", recipes: "Recipes", mealPlan: "Meal plan", accounts: "Accounts", settings: "Settings", collapse: "Collapse", expand: "Expand sidebar",
     openMenu: "Open menu", closeMenu: "Close menu",
   },
   topbar: {
@@ -160,6 +160,26 @@ const en = {
     },
     final: { title: "Start building your edge today.", body: "Create your account in a minute. Your data stays private, protected by row-level security.", },
     footer: "© {year} Velqor · Trading journal",
+  },
+  recipes: {
+    title: "Recipes", subtitle: "Your cookbook. Save a recipe with its ingredients and steps, sorted by meal.",
+    add: "Add recipe", edit: "Edit recipe", empty: "No recipes yet", emptyBody: "Add your first recipe; it can then be planned in the meal plan.",
+    categories: { breakfast: "Breakfast", soup: "Soup", main: "Main course", dinner: "Dinner", dessert: "Dessert", snack: "Snack" },
+    slots: { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", dessert: "Dessert" },
+    name: "Name", category: "Category", servings: "Servings", source: "Source link (YouTube, Instagram, web)",
+    ingredients: "Ingredients", ingredient: "Ingredient", quantity: "Quantity", unit: "Unit", addIngredient: "Add ingredient", removeIngredient: "Remove ingredient",
+    steps: "Steps (one per line)", stepsTitle: "Steps", note: "Note", namePlaceholder: "e.g. Pancakes", unitPlaceholder: "g, ml, pcs", stepsPlaceholder: "Mix the flour with milk…",
+    saved: "Recipe saved", deleted: "Recipe deleted", delete: "Delete recipe", deleteBody: "The recipe will also be removed from the meal plan.",
+    openSource: "Open source", back: "All recipes", servingsN: "{n} servings", noIngredients: "No ingredients.", noSteps: "No steps.", all: "All",
+    plan: {
+      title: "Meal plan", subtitle: "What to cook this week. Pick meals yourself or let Random fill the week.",
+      random: "Random", randomTitle: "Plan the week at random?", randomBody: "Breakfast, lunch and dinner for this week will be filled with random recipes. Meals already planned this week will be replaced.",
+      randomDone: "Week planned", randomEmpty: "Add a breakfast, main course or dinner recipe first.",
+      prevWeek: "Previous week", nextWeek: "Next week", thisWeek: "This week", none: "— nothing —", cleared: "Meal removed", planned: "Meal planned",
+      shopping: "Shopping list", shoppingTitle: "Shopping for {day}", shoppingEmpty: "Nothing planned for this day.", toTaste: "to taste", plusToTaste: "+ to taste",
+      bought: "{done} of {total} bought", meals: "Meals", back: "Back to the week",
+    },
+    errors: { title: "Enter a name (max 200 characters)", category: "Pick a category", quantity: "Enter a positive number (max 3 decimals)", url: "Enter a valid http(s) link", ingredient: "Enter the ingredient name", tooMany: "At most 60 ingredients", day: "Invalid date" },
   },
   certificates: {
     title: "Certificates", subtitle: "Every month you journal on at least {days} trading days earns a certificate, and every payout gets its own.",

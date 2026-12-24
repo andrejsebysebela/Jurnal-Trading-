@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { RECIPE_CATEGORIES } from "@/lib/recipes";
 
 const DEC = /^-?(\d+\.?\d*|\.\d+)$/;
 const POS_DEC = /^(\d+\.?\d*|\.\d+)$/;
@@ -96,6 +97,32 @@ export function payoutSchema(t: Dictionary, today: string) {
   });
 }
 export type PayoutInput = z.input<ReturnType<typeof payoutSchema>>;
+
+const isDay = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().startsWith(d);
+
+export function daySchema(t: Dictionary) {
+  return z.string({ error: t.recipes.errors.day }).refine(isDay, t.recipes.errors.day);
+}
+
+export function recipeSchema(t: Dictionary) {
+  const e = t.recipes.errors;
+  const opt = (max: number) => z.preprocess(emptyToNull, z.string().max(max, t.trade.errors.tooLong).nullable()).optional();
+  return z.object({
+    id: z.preprocess(emptyToNull, z.string().uuid().nullable()).optional(),
+    title: z.string({ error: e.title }).trim().min(1, e.title).max(200, e.title),
+    category: z.enum(RECIPE_CATEGORIES, { error: e.category }),
+    servings: z.preprocess((v) => (v === "" || v == null ? null : Number(v)), z.number().int().min(1).max(100).nullable()).optional(),
+    ingredients: z.array(z.object({
+      name: z.string({ error: e.ingredient }).trim().min(1, e.ingredient).max(200, t.trade.errors.tooLong),
+      quantity: z.preprocess((v) => emptyToNull(normDec(v)), z.string().regex(/^\d{1,9}(\.\d{1,3})?$/, e.quantity).refine((v) => !isZero(v), e.quantity).nullable()),
+      unit: z.preprocess(emptyToNull, z.string().max(20, t.trade.errors.tooLong).nullable()),
+    })).max(60, e.tooMany),
+    steps: z.string().max(20000, t.trade.errors.tooLong).transform((s) => s.trim()),
+    sourceUrl: z.preprocess(emptyToNull, z.string().max(2000, e.url).regex(/^https?:\/\/\S+$/i, e.url).nullable()).optional(),
+    note: opt(2000),
+  });
+}
+export type RecipeInput = z.input<ReturnType<typeof recipeSchema>>;
 
 export function flattenErrors(err: z.ZodError): Record<string, string> {
   const out: Record<string, string> = {};

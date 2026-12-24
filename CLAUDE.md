@@ -9,6 +9,10 @@ open/close time, account, screenshots / TradingView link, emotion + psychology n
 Accounts are prop firm (challenge / verification / funded) or personal (live / demo), each with its own statistics.
 Certificates (`/certificates`, issuer brand "Velqor"): monthly (finished month with ≥ `CERT_MIN_TRADING_DAYS` (4) trading days,
 computed from trades by `certificateMonths`) and payout (one per row in `payouts`); one A4-landscape page via `window.print()`.
+Kitchen (added 2026-12-24 at the owner's request): `/recipes` (recipes entered by hand with a source link; categories in
+`RECIPE_CATEGORIES`), `/meal-plan` (week of breakfast/lunch/dinner/dessert, **Random** = `randomPlan`) and `/meal-plan/[date]`
+(per-day shopping checklist = `shoppingList`, quantities summed with `D`). Pure logic in `src/lib/recipes`. AI import from
+video/YouTube/Instagram/web is planned but not built (needs an Anthropic API key the owner has not provided yet).
 Brand (decided 2026-12-20): **Velqor** — name, V-mark and paths in `src/lib/brand.ts`; black & ember palette (orange accent token `gold`) matching the certificates. Internal cookie/localStorage keys keep the old `edgelog` prefix on purpose (renaming would reset users' settings).
 The public landing page lives in `src/components/landing/` (animated CSS colour theme only — the owner rejected all 3D/chart designs: equity ribbon, bull/bear, candlesticks; illustrative figures only).
 Do not reintroduce the removed detailed modules (executions UI, instruments, strategies, journal, playbook, import) unless asked.
