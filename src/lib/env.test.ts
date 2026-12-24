@@ -10,8 +10,8 @@ describe("env", () => {
   it("falls back to the Vercel production URL", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
     vi.stubEnv("VERCEL_ENV", "production");
-    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "edgelog.vercel.app");
-    expect(siteUrl()).toBe("https://edgelog.vercel.app");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "jurnal-trading-kappa.vercel.app");
+    expect(siteUrl()).toBe("https://jurnal-trading-kappa.vercel.app");
   });
   it("refuses to fall back to localhost in production", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");

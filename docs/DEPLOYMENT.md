@@ -87,11 +87,11 @@ migrations applied). It changes nothing.
 - **Sign In / Providers → Email:** enabled; **Confirm email: ON**; minimum password length ≥ 8 (app enforces 8).
   Optional: leaked-password protection (Pro).
 - **URL Configuration:**
-  - **Site URL:** `https://app.edgelog.sk` (until the domain exists: your Vercel production URL, e.g. `https://edgelog.vercel.app`)
+  - **Site URL:** `https://app.edgelog.sk` (until the domain exists: your Vercel production URL, e.g. `https://jurnal-trading-kappa.vercel.app`)
   - **Redirect URLs** (allow-list — exact origins, no wildcard on production):
     - `https://app.edgelog.sk/auth/callback`
     - `https://app.edgelog.sk/auth/confirm`
-    - `https://edgelog.vercel.app/auth/callback` (optional, while testing before the domain)
+    - `https://jurnal-trading-kappa.vercel.app/auth/callback` (optional, while testing before the domain)
     - Staging project only: `https://*-<your-vercel-team>.vercel.app/**` for preview deployments
 - **Emails → SMTP Settings:** configure a custom SMTP provider (Resend, Postmark, SES, …). The built-in sender is
   rate-limited to a few emails per hour and is not meant for production.
